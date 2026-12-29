@@ -54,6 +54,7 @@ figure > figcaption {
 #refs .csl-entry,
 .csl-entry {
   text-align: justify;
+  overflow-wrap: anywhere;  /* o endereço longo quebra no celular */
 }
 
 /* Linha de código longa que o leitor precisa ver inteira (ex.: o instalador) */

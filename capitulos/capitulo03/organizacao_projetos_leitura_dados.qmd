@@ -1,266 +1,239 @@
 ---
 title: "Organização de um Projeto de Análise"
-subtitle: "Ou: como deixar os arquivos em ordem e nunca mais se perder em pastas"
+subtitle: "Ou: como abrir a pasta daqui a um ano e ainda entender tudo"
 lang: pt-BR
-execute:
-  warning: false
-  message: false
+lightbox: true
+editor_options:
+  chunk_output_type: console
 ---
 
 ::: {.callout-note .destaque icon=false}
 ## Já passou por isso?
 
-Três meses depois de terminar uma análise, você abre a pasta do projeto e encontra `dados.csv`, `dados2.csv`, `dados_final.csv`, `dados_final_AGORA.csv` e um script que lê "aquele arquivo", mas qual? A figura que entrou no artigo sumiu, e ninguém (nem você) lembra de onde veio o número da tabela. Não é falta de capricho; é falta de **estrutura**. E estrutura, felizmente, se monta uma vez e dura o projeto inteiro.
+O revisor pediu uma mudança na figura. Você abre a pasta da pesquisa e encontra `dados.xlsx`, `dados2.xlsx`, `dados_final.xlsx` e `dados_final_AGORA.xlsx`. Qual deles gerou a figura? Faz três meses. Você não lembra, e a pasta não conta.
 :::
 
-Organizar um projeto não é burocracia: é o que separa uma análise que **se reproduz** de um amontoado de arquivos que só funciona na sua máquina, hoje, com sorte. Neste capítulo montamos um esqueleto simples de pastas, aprendemos a escrever caminhos que não quebram quando o projeto muda de computador, e percorremos o caminho do dado **bruto** até o dado **limpo**, pronto para analisar.
+Isso não é falta de capricho. É falta de um lugar para cada coisa.
 
-## O projeto também faz parte da pesquisa {#sec-compendio-pesquisa}
+O capítulo anterior terminou com um arquivo baixado da Trilha: o Projeto R da comparação dos bagres. Agora vamos abri-lo, peça por peça. Ele já vem arrumado. Quem entende essa arrumação sabe usar qualquer projeto da Trilha, e sabe também montar o seu.
 
-Imagine que um colega recebeu o seu artigo sobre morfometria de peixes e quer conferir a reta apresentada. A figura mostra a relação, mas ele ainda precisa saber quais observações entraram, como as medidas foram tratadas e qual código ajustou o modelo. Guardar esse percurso junto dos dados permite voltar do resultado às decisões que o produziram.
+## Abrir a pasta
 
-Essa é a proposta de um **compêndio de pesquisa**: reunir os materiais digitais necessários para inspecionar, reproduzir e ampliar uma análise. @marwick2018 apresentam três princípios: uma organização reconhecível dos arquivos, a separação entre dados, métodos e saídas com suas relações explícitas, e a identificação do ambiente computacional. Embora explorem a estrutura de pacotes R, os autores explicam que esses princípios podem ser adotados em outras formas de organização.
+Se você não baixou o projeto, volte à Trilha e refaça o caminho do capítulo 2. A análise é a **ANOVA de um fator**, com `peso_g` como resposta e `racao` como grupos.
 
-No EAPA, aplicamos essa ideia a um projeto que você consiga explicar a um colega em um minuto. Os dados originais ficam preservados; o código registra as transformações e os cálculos; os documentos apresentam os resultados. O README explica a ordem de execução. Um registro de `sessionInfo()` informa as versões do R e dos pacotes carregados; a versão do Quarto também deve acompanhar o projeto. Esse registro ajuda a investigar diferenças entre computadores, embora não reconstrua sozinho o ambiente original.
+O arquivo se chama `anova_peso_2026-12-29.zip`. No seu, a data será a do dia em que você baixou. Antes de tudo, **extraia**: clique nele com o botão direito e escolha *Extrair tudo*. O Windows deixa espiar dentro de um `.zip` sem extrair, e por isso muita gente pula esse passo. Só que, ali dentro, o projeto não funciona direito.
 
-Aqui, **reprodutibilidade computacional** significa conseguir recalcular os resultados com os mesmos dados e procedimentos, em um ambiente compatível. Uma análise reproduzível ainda pode conter um erro de método ou uma interpretação inadequada. Por isso, o projeto precisa tornar visíveis também as decisões de preparo, os diagnósticos e os limites da conclusão. Na pesca e na aquicultura, saber qual foi a unidade amostral continua sendo tão necessário quanto conseguir executar o código.
+Guarde a pasta `anova_peso` onde você guarda as suas pesquisas. A @fig-estrutura mostra o que há nela.
 
-## Um lugar para cada coisa
+![O Projeto R dos bagres, como sai da Trilha. A pasta tracejada ainda não existe: ela nasce quando você roda o projeto.](../../images/estrutura_projeto.png){#fig-estrutura width=100%}
 
-Pense numa cozinha profissional. Os ingredientes crus ficam de um lado, os preparados de outro, as panelas num lugar, os pratos prontos noutro. Ninguém guarda peixe fresco na gaveta dos talheres. Um projeto de análise funciona igual: cada tipo de arquivo tem seu lugar, e isso sozinho já evita metade das dores de cabeça. A @fig-estrutura mostra o esqueleto que recomendamos.
+Pense na cozinha de um restaurante. O peixe fresco fica na câmara fria, as receitas numa prateleira, os pratos prontos no balcão. Ninguém procura peixe na gaveta dos talheres. Aqui é igual: o que **entra** fica em `dados/`, o que **faz** fica em `R/` e em `relatorios/`, e o que **sai** vai para `saida/`.
 
-![Estrutura recomendada de um projeto de análise (na raiz, a pasta `projeto-analise/`), item a item: o `.Rproj` que abre tudo no RStudio, o `README` que serve de mapa, e as pastas que separam os dados (brutos e limpos), os scripts, as imagens, os resultados e os relatórios, com o que cada uma serve e exemplos do que guarda. O projeto que a CatalyseR exporta segue o mesmo espírito, em versão enxuta.](../../images/estrutura_projeto.png){#fig-estrutura width=100%}
+Há ainda um arquivo que a figura não mostra, o `_quarto.yml`. Ele diz ao Quarto qual relatório gerar e em que pasta pôr o Word. Pode deixá-lo quieto.
 
-A lógica é direta. Os **dados brutos** — o arquivo exatamente como você recebeu ou coletou — entram em `dados/brutos/` e **nunca** são editados; são a sua fonte original, o equivalente ao peixe fresco que você não estraga. Os **dados limpos**, depois de tratados, vão para `dados/limpos/`: assim, se algo der errado, você sempre pode recomeçar do bruto. Em `scripts/` mora o código `.R` que faz o trabalho; `imagens/` guarda as figuras exportadas; `resultados/` guarda tabelas e modelos salvos; e `relatorios/` reúne os documentos finais: o `.qmd`, o `.docx`, o `.pdf`.
+## A porta de entrada: o `.Rproj` e o README
 
-E o **`README`** (aquele arquivo que parece supérfluo) é o **mapa** do projeto. Em poucas linhas, ele diz o que o projeto faz, de onde vieram os dados e como rodar a análise. Parece exagero hoje; mas é o bilhete que o seu "eu do futuro" (ou um colega que herdar o projeto) vai agradecer quando abrir a pasta sem lembrar de mais nada. Não é obrigatório para um rascunho de cinco minutos, mas é o seguro mais barato da reprodutibilidade.
+Dê dois cliques em **`anova_peso.Rproj`**. O RStudio abre já dentro do projeto, e a área *Files* mostra as pastas.
 
-> **Do mouse ao código.** Quando você termina uma análise na CatalyseR e pede para **exportar o Projeto R (.zip)**, recebe dados, código R, documento Quarto, modelo de Word e um README. Você abre o projeto no RStudio, acompanha a análise e gera o relatório. Os nomes das pastas podem variar entre modelos; o que precisa permanecer reconhecível é a ligação entre a entrada, o procedimento e a saída.
+Entre sempre por essa porta. Se você abrir só o roteiro, com dois cliques nele, o R pode não saber em que pasta está. Daqui a pouco veremos o que acontece.
 
-## Caminhos que não quebram: o pacote `here`
+O **`README.md`** é o mapa. Ele diz o que foi analisado, para que serve cada arquivo, que pacotes instalar e como gerar o relatório. Traz também as versões do R e dos pacotes no dia em que o projeto foi baixado.
 
-Aqui mora um dos erros mais comuns — e mais frustrantes — de quem começa. É tentador escrever o caminho completo de um arquivo:
+Uma parte do mapa fica por sua conta. Procure a seção **Origem dos dados**. A Trilha não sabe de onde veio a sua planilha, e diz isso. Escreva ali quem coletou, onde, quando e com que licença. Três linhas bastam. Quem mais vai agradecer é você mesmo, daqui a um ano.
+
+::: {.callout-tip icon=false}
+## Precisa instalar alguma coisa?
+
+Se você instalou a Trilha como no capítulo 2, não. Os pacotes já estão no seu computador. As linhas de instalação do README servem para o colega que recebeu a pasta e não tem a Trilha. O projeto roda sem ela.
+:::
+
+## `dados/`: o que não se toca
+
+Aqui mora a planilha, `bagre_racao_isoproteica.xlsx`, como foi importada. Ela é o peixe fresco. Regra única: **nunca a edite**.
+
+E se um valor precisar mudar? Se o erro foi de digitação, corrija a planilha na origem, importe de novo na Trilha e baixe outro projeto. Se é uma escolha da análise, como deixar um grupo de fora, ela vai no código, onde todos podem ver. Assim nunca aparece um `dados_final_AGORA.xlsx`.
+
+Toda essa ordem depende de uma planilha que o computador consiga ler. São três regras: **cada variável é uma coluna, cada observação é uma linha, e só há um cabeçalho**, na primeira linha. É o que se chama de formato *tidy*, ou arrumado (@fig-tidy).
+
+![A mesma biometria em duas planilhas. A da esquerda foi feita para o olho humano. A da direita, para o olho humano e para o R.](../../images/tidy_dados.png){#fig-tidy width=100%}
+
+Repare que nada se perdeu. O local, que era uma célula amarela, virou a coluna `local`. A data, que estava no título, virou a coluna `data`. A unidade saiu das células e foi para o nome da coluna: `massa_g`.
+
+E se a planilha já chegou bagunçada? O capítulo de preparo dos dados cuida disso.
+
+## `R/analise.R`: o caderno de estudo
+
+Abra `R/analise.R`. É a análise inteira, em ClaRa, comentada passo a passo. São nove seções (@tbl-secoes). O atalho **Ctrl+Shift+O** abre a lista delas ao lado do código.
+
+| Seções | O que fazem |
+|:---|:---------|
+| 1 e 2 | Chamam os pacotes e leem a planilha |
+| 3 | Prepara a base e confere com a Trilha |
+| 4 e 5 | Comparam as médias e mostram as tabelas |
+| 6 e 7 | Desenham as figuras e escrevem as frases |
+| 8 e 9 | Salvam cópias e anotam as versões dos programas |
+
+: As seções do roteiro dos bagres. {#tbl-secoes tbl-colwidths="[22,78]"}
+
+Ponha o cursor na primeira linha e vá com **Ctrl+Enter**, uma instrução por vez. Não tenha pressa. A cada passo, olhe o que apareceu no Console ou na área das figuras. O roteiro existe para isso: explorar, conferir, estudar.
+
+### O carimbo
+
+Na seção 3 há um detalhe que vale conhecer. Antes de analisar, o roteiro confere se a base do R é a mesma que você viu na tela. Os números da tela vêm escritos num comentário, o **carimbo**:
 
 ```r
-dados <- readr::read_csv("C:/Users/voce/Documents/projeto/dados/brutos/capturas.csv")
+# Carimbo: 19 linhas.
+# Contagem por racao: A 5; B 5; C 4; D 5.
+# Média de peso_g: A 86,2; B 88,8; C 102,5; D 92,6.
 ```
 
-Esse caminho funciona... na sua máquina, nesta pasta, hoje. Mande o projeto para um colega, mova a pasta de lugar, ou só troque de computador, e ele quebra. Há um problema mais sutil ainda: o R tem uma "pasta de trabalho" (o *working directory*), e ela **muda** dependendo de como você roda o código: em especial quando o Quarto renderiza um relatório, ele roda a partir da pasta do próprio `.qmd`, não da raiz do projeto. Resultado: o mesmo `read_csv("dados/brutos/...")` funciona quando você testa no console e falha na hora de renderizar.
+Logo abaixo, o R calcula os mesmos números. Aqui usamos os dados da ClaRa, que são os da planilha:
 
-O pacote **`here`** resolve isso com uma ideia simples: ele **encontra a raiz do projeto** (a pasta onde está o `.Rproj`) e monta todos os caminhos a partir dela, sempre os mesmos, não importa de onde o R esteja rodando.
+```{r}
+#| label: preparar
+#| include: false
+library(dplyr)
+library(clara)
+base <- carregar_dados("bagre_racao_isoproteica")
+```
+
+```{r}
+#| label: carimbo
+base |>
+  group_by(racao) |>
+  summarise(n = n(), media = mean(peso_g, na.rm = TRUE))
+
+stopifnot(nrow(base) == 19L)
+```
+
+Compare linha a linha. A ração C aparece como `102.`, e o carimbo diz 102,5. Não há erro: ao mostrar uma tabela, o R encurta os números. O valor guardado continua inteiro.
+
+A última linha é um vigia. `stopifnot()` quer dizer "pare, se não for verdade". Com 19 linhas, ela não diz nada. Se alguém mexer no preparo e uma linha sumir, tudo para ali, antes de um número errado chegar ao relatório.
+
+## Caminhos que não quebram {#sec-caminhos}
+
+Veja como o roteiro encontra a planilha:
 
 ```r
 library(here)
+here::i_am("R/analise.R")
 
-# A partir da raiz do projeto, sempre:
-here::here("dados", "brutos", "capturas.csv")
-#> "C:/Users/voce/Documents/projeto/dados/brutos/capturas.csv"
-
-dados <- readr::read_csv(here::here("dados", "brutos", "capturas.csv"))
+caminho_planilha <- here("dados", "bagre_racao_isoproteica.xlsx")
 ```
 
-Você descreve o caminho em "peças" (`"dados"`, `"brutos"`, `"capturas.csv"`) e o `here` junta tudo corretamente para o seu sistema, funcione ele no Windows, no Mac ou no Linux. É a diferença entre um caminho que **descreve onde o arquivo está dentro do projeto** e um que **fixa onde a pasta estava naquele dia**.
+Seria tentador escrever o endereço completo, algo como `"C:/Users/ana/Documentos/anova_peso/dados/..."`. Funciona no computador da Ana, enquanto ela não mudar a pasta de lugar. No do orientador, não funciona nunca.
 
-> **A pegadinha das imagens.** Aqui está o ponto que mais confunde. Para o **R ler** algo (um `.csv`, ou exibir uma figura com `knitr::include_graphics()`), use o `here`; ele é robusto. Mas para **inserir** uma imagem direto no texto com a sintaxe de Markdown, `![legenda](caminho)`, quem resolve o caminho é o **Quarto**, e ele o faz **relativo ao arquivo `.qmd`**, não pelo `here`. São dois mundos: o caminho que o R enxerga (resolvido pelo `here`, a partir da raiz) e o caminho que o Markdown enxerga (relativo ao documento). Misturar os dois é a causa nº 1 de "a imagem não aparece". A regra prática: imagem **estática no texto** → caminho relativo ao `.qmd`; imagem **gerada ou inserida por código R** → `knitr::include_graphics(here::here("imagens", "fig.png"))`.
+O pacote **`here`** resolve isso. Ele descobre onde está a pasta do projeto e monta o resto a partir dela. A função `i_am()` diz "eu sou o arquivo `R/analise.R`", e o `here` procura a pasta que tem esse arquivo. Você pode mover o projeto, copiá-lo num pen drive ou mandá-lo a um colega. O código continua igual.
 
-## Uma planilha que o R entende: o formato *tidy*
+Se você não entrou pelo `.Rproj`, pode aparecer esta mensagem:
 
-Antes de falar em ler dados, vale falar em **digitá-los direito**. A maior parte do sofrimento numa análise não nasce no R, nasce na planilha de campo, montada para o olho humano e não para o computador. Título mesclado no topo, a unidade colada no número ("612 g"), uma linha de "média" no meio das observações, duas mini-tabelas lado a lado, cor amarela marcando "isso aqui é especial". Tudo isso é informação que **você** entende, mas que o R não tem como ler.
-
-A receita que resolve quase tudo se chama **dados *tidy*** (dados "arrumados"), e cabe em três regras: **cada variável é uma coluna**, **cada observação é uma linha**, e há **um único cabeçalho**, na primeira linha. A @fig-tidy mostra a mesma biometria de peixes nos dois mundos: a planilha bonita para humanos (e ilegível para o R) e a planilha *tidy*.
-
-![A mesma biometria de campo em dois formatos. À esquerda, a planilha "para humanos": título mesclado, unidades dentro das células, um total no meio dos dados e cor como informação, que o R não consegue ler. À direita, o formato *tidy*: uma variável por coluna, um peixe por linha, cabeçalho único e valores puros. Digite os dados brutos já assim.](../../images/tidy_dados.png){#fig-tidy width=100%}
-
-Repare que, no formato *tidy*, o que antes estava na cor ou no título virou **coluna**: o local de coleta deixou de ser um cabeçalho amarelo e passou a ser a variável `local`; a data, que estava só no título, virou a coluna `data`. Nada se perde: tudo vira dado. E uma planilha *tidy* não é só mais limpa: é a forma que o `ggplot2`, o `dplyr` e as funções da CatalyseR **esperam** receber. Organizar na entrada economiza horas de remendo depois.
-
-Nem sempre, porém, dá para organizar na origem — muitos dados chegam prontos, em formato **largo** (uma coluna por ano, por exemplo) ou com informação espremida dentro de uma célula. Quando for esse o caso, o passo de **reformatar** a tabela para *tidy* — empilhar, alargar, separar — tem capítulo próprio: o Capítulo 5, já na Unidade II.
-
-## Do bruto ao limpo
-
-Com a estrutura no lugar e os caminhos resolvidos, o fluxo de trabalho fica natural: **ler** o dado bruto, **limpar**, e **gravar** a versão tratada. Tudo apontando para as pastas certas.
-
-A leitura aceita vários formatos. Para um `.csv`, o `readr`; para uma planilha do Excel, o `readxl`; e se você não quiser decorar funções, o `rio` importa quase tudo com um comando só:
-
-```r
-library(readr); library(readxl); library(rio)
-
-dados <- readr::read_csv(here::here("dados", "brutos", "capturas.csv"))
-# ou, de uma planilha (aba 1):
-dados <- readxl::read_excel(here::here("dados", "brutos", "capturas.xlsx"), sheet = 1)
-# ou deixe o rio adivinhar o formato:
-dados <- rio::import(here::here("dados", "brutos", "capturas.xlsx"))
+```text
+Could not find associated project in working directory or any parent directory.
 ```
 
-Antes de analisar, vale **arrumar a casa**: padronizar os nomes das colunas, acertar os tipos das variáveis (espécie vira fator, peso vira número) e remover duplicatas. O `janitor` cuida dos nomes; o `dplyr`, do resto:
+É o `here` dizendo que não achou o projeto. Feche, abra pelo `.Rproj` e siga.
 
-```r
-library(dplyr); library(janitor)
+## `relatorios/relatorio.qmd`: o que vira Word
 
-dados_limpos <- dados |>
-  janitor::clean_names() |>                 # nomes padronizados, sem acento/espaço
-  mutate(especie = as.factor(especie),
-         peso_g  = as.numeric(peso_g)) |>
-  distinct()                                 # fora as duplicatas
+Este é o documento que você vai entregar. Ele é um só. O texto e o código moram juntos, e o Quarto transforma os dois em Word.
+
+Abra `relatorios/relatorio.qmd` e clique em **Render**, no alto do Editor. O Word fica em `saida/relatorios/relatorio.docx` (@fig-word).
+
+![Duas das quatro páginas do Word gerado pelo projeto dos bagres. As frases, as tabelas e a figura saíram dos dados.](../../images/relatorio_word.png){#fig-word width=100%}
+
+O relatório já vem com as partes de um trabalho científico, da Introdução às Referências. Os resultados estão prontos. O resto traz sugestões em itálico, à espera do seu texto. O título também: por enquanto, ele é "Título do trabalho (preencher)".
+
+Dentro do arquivo, as frases dos resultados aparecem assim:
+
+````markdown
+`r knitr::inline_expr("textos$amostra")` `r knitr::inline_expr("textos$teste")` `r knitr::inline_expr("textos$efeito")`
+````
+
+Cada pedaço entre crases é trocado pela frase correspondente na hora do Render. Você pode escrever antes, depois e entre eles.
+
+Os outros três arquivos da pasta são apoio. O `referencias.bib` guarda as referências, o `apa.csl` diz como citá-las, e o `custom-reference.docx` define a aparência do Word: letra, margens, títulos. O capítulo de relatórios volta a eles.
+
+### Três cuidados
+
+**Escreva no `.qmd`, e não no Word.** Cada Render cria o Word de novo, por cima do anterior. O que você digitou nele se perde. Se precisar dar os últimos retoques no Word, salve antes com outro nome.
+
+**Feche o Word antes do Render.** Com o documento aberto, o Quarto não consegue trocá-lo e para com *Acesso negado* ou *PermissionDenied*.
+
+**O que mudar no roteiro, mude também no relatório.** O relatório não lê o `analise.R`. Ele repete as chamadas principais e roda sozinho. Se você trocar um rótulo ou a confiança num dos dois, o outro não fica sabendo.
+
+## `imagens/`: o que o código não desenha
+
+As figuras da análise nascem do código. Já a foto do viveiro, o mapa da coleta e o esquema do experimento vêm de você. É para eles que existe esta pasta.
+
+Para pôr uma foto no relatório, escreva no `.qmd`:
+
+```markdown
+![Gaiolas do experimento, no dia da instalação.](../imagens/gaiolas.jpg)
 ```
 
-E então **grave a versão limpa** numa pasta separada, preservando o bruto intacto:
+Os dois pontos seguidos querem dizer "suba uma pasta". O relatório está em `relatorios/`. Para chegar a `imagens/`, é preciso sair de lá primeiro.
 
-```r
-rio::export(dados_limpos, here::here("dados", "limpos", "capturas.csv"))
-```
+::: {.callout-warning icon=false}
+## A imagem não apareceu?
 
-Há um detalhe que o `.csv` não resolve: ele **esquece os tipos**. Como é só texto separado por vírgulas, na próxima leitura uma coluna que era fator vira texto, uma data vira texto, e você precisa rearrumar tudo de novo. Quando o trabalho vai continuar **dentro do R**, a melhor escolha é o formato nativo dele, o **`.rda`** (ou o `.rds`, sua versão de um objeto só). Ele guarda o objeto exatamente como está na memória (classes, fatores, níveis, atributos) e carrega num piscar de olhos. É inclusive o formato em que vivem os dados do `EAPADados`:
-
-```r
-# salvar e ler um único objeto (recomendado): .rds
-saveRDS(dados_limpos, here::here("dados", "limpos", "capturas.rds"))
-dados <- readRDS(here::here("dados", "limpos", "capturas.rds"))
-
-# salvar objetos com nome (um ou vários): .rda
-save(dados_limpos, file = here::here("dados", "limpos", "capturas.rda"))
-load(here::here("dados", "limpos", "capturas.rda"))   # devolve 'dados_limpos'
-```
-
-**E se você também usa Python?** O `.rda`/`.rds` é perfeito para quem fica no R, mas só o R o entende. Se precisar trocar dados com o Python (ou outras ferramentas) sem perder os tipos, salve em **Parquet**, com o pacote `arrow`. O mesmo arquivo, depois, abre direto no pandas, do lado do Python:
-
-```r
-library(arrow)
-
-# salvar preservando os tipos (lê em R e em Python)
-arrow::write_parquet(dados_limpos, here::here("dados", "limpos", "capturas.parquet"))
-
-# ler de volta: cada coluna volta com o tipo certo
-dados <- arrow::read_parquet(here::here("dados", "limpos", "capturas.parquet"))
-```
-
-## Tratamento na prática: capturas de pescada-amarela
-
-A teoria do "ler → limpar → gravar" fica muito mais clara num dado de verdade — com a sujeira de verdade. Vamos usar um conjunto real do nosso grupo de pesquisa: registros de **captura de pescada-amarela** por sete embarcações (B1 a B7), mês a mês, entre 2019 e 2021, com a CPUE de cada viagem, o esforço (dias ao mar, pessoal embarcado), o aparelho de pesca e variáveis ambientais como precipitação e período sazonal. São dados ainda não publicados, exatamente como saíram do campo — e é por isso que servem tão bem: trazem os defeitos que todo dado real tem. Eles acompanham o pacote `EAPADados` em duas versões irmãs: a **bruta** (`captura_pescada_amarela_bruta`), que vamos limpar aqui, e a **tratada** (`captura_pescada_amarela`), usada nas análises das Unidades IV e V.
-
-Vamos lê-lo e olhar de perto.
-
-```r
-library(dplyr); library(janitor); library(stringr); library(lubridate)
-
-# o conjunto BRUTO vive no EAPADados, mantido de propósito com os defeitos de campo
-data("captura_pescada_amarela_bruta", package = "EAPADados")
-bruto <- captura_pescada_amarela_bruta
-
-names(bruto)
-#> "Embarcacao"  "Tamanho (m)"  "Precipitação"  "Mês"  "Ano"
-#> "Período sazonal"  "Mês/ano"  "Data de Saida" ...
-```
-
-O primeiro problema está logo nos **nomes das colunas**: acento em "Precipitação" e "Mês", espaço e parêntese em "Tamanho (m)", uma barra em "Mês/ano". Nomes assim obrigam você a escrever `` dados$`Tamanho (m)` `` com crases pelo resto da vida. O `janitor::clean_names()` resolve tudo de uma vez:
-
-```r
-dados <- bruto |> janitor::clean_names()
-names(dados)
-#> "embarcacao"  "tamanho_m"  "precipitacao"  "mes"  "ano"
-#> "periodo_sazonal"  "mes_ano"  "data_de_saida" ...
-```
-
-Agora o defeito mais traiçoeiro — e mais comum. Vamos contar as categorias de `periodo_sazonal`:
-
-```r
-table(dados$periodo_sazonal)
-#> chuvoso  chuvoso     seco    seco 
-#>     105       21      105      21 
-```
-
-Quatro categorias?! Deveriam ser **duas**. Acontece que algumas células foram digitadas com um **espaço sobrando** no fim — "chuvoso " (com espaço) é diferente de "chuvoso" para o computador, ainda que idênticas para você. O olho não vê, mas o R conta como grupos distintos, e isso bagunçaria qualquer comparação por estação. O mesmo ocorre com o aparelho de pesca ("Espinhel " vs. "Espinhel"). A cura é aparar os espaços com `str_squish()`, que remove sobras no começo, no fim e duplicadas no meio:
-
-```r
-dados <- dados |>
-  mutate(
-    periodo_sazonal     = str_squish(periodo_sazonal),
-    nome_aparelho_pesca = str_squish(nome_aparelho_pesca)
-  )
-
-table(dados$periodo_sazonal)
-#> chuvoso    seco
-#>     126     126
-```
-
-Duas categorias, como deveria ser. Esse é o tipo de erro que não dá mensagem nenhuma: ele só aparece se você **olhar** as categorias — mais uma razão para a etapa exploratória da Unidade II.
-
-Em seguida, as **datas**. Ao converter a data de chegada, o `lubridate` reclama de um valor:
-
-```r
-dados <- dados |> mutate(data_de_chegada = dmy(data_de_chegada))
-#> Warning: 1 failed to parse.
-```
-
-Um aviso desses nunca deve ser ignorado. Procurando o culpado, achamos um `"15/10//2020"` — uma barra digitada a mais. Sem saber o que fazer com aquilo, o R o transformou em `NA`. Identificado o erro, corrige-se na origem (ou no código) e relê-se. A lição vale por todo o livro: **avisos de *parsing* são pistas, não ruído.**
-
-Faltam os **tipos**. O mês veio como texto, e texto se ordena em ordem alfabética — "Abril" antes de "Janeiro" —, o que deixaria qualquer gráfico mensal sem sentido. Declaramos `mes` como um **fator ordenado** no calendário; de passagem, transformamos em fator as demais categóricas e arredondamos a CPUE, que veio com casas decimais demais:
-
-```r
-meses <- c("Janeiro","Fevereiro","Março","Abril","Maio","Junho",
-           "Julho","Agosto","Setembro","Outubro","Novembro","Dezembro")
-
-dados <- dados |>
-  mutate(
-    embarcacao          = as.factor(embarcacao),
-    periodo_sazonal     = as.factor(periodo_sazonal),
-    nome_aparelho_pesca = as.factor(nome_aparelho_pesca),
-    mes  = factor(mes, levels = meses),   # ordem de calendário, não alfabética
-    cpue = round(cpue, 2)                 # casas decimais sob controle
-  )
-```
-
-Com a casa arrumada, grava-se a versão limpa — e o que entrou como uma planilha cheia de armadilhas sai como um conjunto *tidy*, tipado e pronto para a análise. É exatamente essa a versão que o `EAPADados` disponibiliza como `captura_pescada_amarela`, pronta para `data(captura_pescada_amarela)` nos capítulos seguintes:
-
-```r
-saveRDS(dados, here::here("dados", "limpos", "captura_pescada_amarela.rds"))
-```
-
-::: {.callout-tip .destaque icon=false}
-## A régua do dado limpo
-
-Antes de analisar, passe esta régua: nomes de coluna padronizados; categorias sem espaços fantasmas nem grafias repetidas; datas e números no tipo certo (e fatores ordinais com a ordem certa); avisos de leitura investigados, não ignorados. Cinco minutos aqui poupam horas de análise refeita.
+O arquivo `LEIA-ME.txt`, que vem nessa pasta, dá o exemplo sem o `../`. Escrito assim, o Word sai sem a foto, só com a legenda. Use o caminho com `../`, como acima.
 :::
 
-## Tabela-resumo dos principais comandos
+Repare na diferença. No código R, quem acha o arquivo é o `here`, a partir da pasta do projeto. No texto, quem acha é o Quarto, a partir da pasta do `.qmd`.
 
-Para consulta rápida, a @tbl-comandos reúne os comandos deste capítulo.
+## `saida/`: o que se pode apagar
 
-::: {.landscape}
+No começo, esta pasta não existe. Depois de rodar o roteiro e gerar o relatório, ela fica assim:
 
-| Ação | Função | Pacote | Exemplo |
-|:---|:---|:---|:---|
-| Caminho a partir da raiz | `here()` | here | `here::here("dados", "brutos", "arq.csv")` |
-| Ler CSV | `read_csv()` | readr | `read_csv(here::here("dados", "brutos", "arq.csv"))` |
-| Ler Excel | `read_excel()` | readxl | `read_excel(here::here("dados", "brutos", "arq.xlsx"), sheet = 1)` |
-| Importar (qualquer formato) | `import()` | rio | `import(here::here("dados", "brutos", "arq.xlsx"))` |
-| Limpar nomes de colunas | `clean_names()` | janitor | `clean_names(dados)` |
-| Exportar (qualquer formato) | `export()` | rio | `export(dados_limpos, here::here("dados", "limpos", "arq.csv"))` |
-| Salvar preservando tipos | `write_parquet()` | arrow | `write_parquet(dados_limpos, here::here("dados", "limpos", "arq.parquet"))` |
-| Ler Parquet | `read_parquet()` | arrow | `read_parquet(here::here("dados", "limpos", "arq.parquet"))` |
-| Aparar espaços de texto | `str_squish()` | stringr | `str_squish(periodo_sazonal)` |
-| Converter data | `dmy()` | lubridate | `dmy(data_de_chegada)` |
-| Fator com ordem definida | `factor()` | base | `factor(mes, levels = meses)` |
-: Principais comandos de organização, leitura e gravação de dados no projeto. {#tbl-comandos tbl-colwidths="[20,16,9,55]"}
+```text
+saida/
+├── tabelas/          base.csv, resumo_grupos.csv, anova.csv, tukey.csv
+│                     testes_pressupostos.csv, tamanho_efeito.csv
+├── figuras/          barras.png, boxplot.png, pares.png, residuos.png, qq.png
+├── relatorios/       relatorio.docx
+└── sessionInfo.txt   as versões do R e dos pacotes
+```
 
+As tabelas abrem no Excel em português com dois cliques. As figuras servem para um pôster ou uma apresentação. O `base.csv` é a base já preparada, para quem quiser vê-la fora do R.
+
+Tudo aqui pode ser apagado sem medo. Basta rodar de novo, e tudo volta. É um bom teste de organização: se apagar a `saida/` dá medo, há alguma coisa fora do lugar.
+
+A exceção é o Word que você retocou à mão. Esse não volta. Guarde-o fora daqui.
+
+## Quando há mais de uma análise
+
+Uma pesquisa costuma ter várias perguntas. Você pode guardar quantas análises quiser na Trilha e baixar tudo de uma vez. A pasta continua com o mesmo desenho: um `analise.R`, com uma seção para cada análise, e um `relatorio.qmd`, com um subtítulo para cada uma. A planilha entra uma vez só.
+
+**Uma pesquisa, uma pasta** é uma boa medida. Outro experimento, com outros dados, pede outro projeto.
+
+E se você começar do zero, sem a Trilha? No RStudio, vá a *File › New Project › New Directory › New Project* e crie as mesmas pastas: `dados/`, `R/`, `imagens/` e `relatorios/`. Escreva um README de três linhas. A ordem é a mesma, feita à mão.
+
+## Por que tanto cuidado {#sec-compendio-pesquisa}
+
+Imagine que um colega leu o seu artigo e quer conferir a figura das rações. Com o artigo, ele vê o resultado. Com a pasta, ele vê de onde o resultado veio: que gaiolas entraram, como os dados foram preparados, que teste rodou.
+
+Essa reunião de dados, código e texto tem nome: **compêndio de pesquisa**. @marwick2018 resumem a ideia em três princípios. Os arquivos seguem uma ordem que os outros reconhecem. Dados, métodos e resultados ficam separados, e a ligação entre eles é clara. E os programas usados ficam registrados. O Projeto R segue os três.
+
+Com um projeto assim, outra pessoa pode refazer as suas contas e chegar aos mesmos números. É o que se chama de **reprodutibilidade**.
+
+Só não peça a ela mais do que oferece. Uma conta errada também se repete com perfeição. O projeto não sabe se as gaiolas foram sorteadas, nem se o teste era o certo para a pergunta. Ele deixa tudo à vista, para que você e os outros possam julgar.
+
+O `sessionInfo.txt` ajuda quando dois computadores dão resultados diferentes: compare as versões. Ele anota o ambiente, mas não o reinstala.
+
+::: {.callout-tip icon=false}
+## Resumo do capítulo
+
+- **Extraia** o `.zip` e entre sempre pelo **`.Rproj`**.
+- `dados/` guarda a planilha original, que não se edita.
+- `R/analise.R` é o caderno de estudo. `relatorios/relatorio.qmd` é o relatório, que vira Word. Mudou num, mude no outro.
+- Escreva no `.qmd`. O Word é refeito a cada Render.
+- `here()` acha os arquivos a partir da pasta do projeto, em qualquer computador.
+- `saida/` pode ser apagada: o código a refaz.
 :::
-
-## Versione desde o primeiro dia
-
-Por fim, uma recomendação que vale ouro: use **Git** desde o início, mesmo sozinho. Ele guarda o histórico das mudanças nos seus scripts, permite voltar a qualquer versão e torna a colaboração simples. Versionar **código** é regra; versionar **dados** só vale para arquivos pequenos (os grandes ficam de fora, anotados no `README`). Não é coisa só de programador, é a sua máquina do tempo.
-
-## Resumo do capítulo {.unnumbered}
-
-> Dê a cada arquivo um lugar: **brutos** intocados, **limpos** tratados, e pastas
-> separadas para scripts, imagens, resultados e relatórios, com um **README** de
-> mapa. Escreva caminhos com **`here`**, que parte da raiz do projeto e funciona em
-> qualquer máquina (lembrando que imagem no texto Markdown segue o caminho relativo
-> ao `.qmd`). Siga o fluxo **ler → limpar → gravar**, mantendo o bruto intacto, e
-> prefira **Parquet** quando quiser preservar os tipos. É o mesmo espírito do
-> projeto que a CatalyseR exporta para você completar no RStudio.
 
 ## Para praticar {.unnumbered}
 
-1. Crie um projeto no RStudio (com `.Rproj`) e monte as pastas da @fig-estrutura. Escreva um `README` de três linhas: o que é, de onde vêm os dados, como rodar.
-2. Coloque um `.csv` qualquer em `dados/brutos/`, leia-o com `here::here(...)`, padronize os nomes com `janitor::clean_names()` e grave a versão limpa em `dados/limpos/`.
-3. Salve o mesmo dado em `.csv` e em `.parquet`. Leia os dois de volta e compare as classes das colunas com `str()`; veja o que o Parquet preserva e o CSV esquece.
-4. Pegue a planilha "para humanos" da @fig-tidy (à esquerda) e **reorganize-a** no formato *tidy* (à direita): uma coluna por variável, um peixe por linha, cabeçalho único, sem unidades nem cores. Depois leia o resultado no R e confira com `str()` se cada coluna ficou com o tipo certo.
+1. Abra o projeto dos bagres e preencha o título, o autor e a seção **Origem dos dados** do README. A fonte está em `?bagre_racao_isoproteica`. Gere o Word.
+2. Mude a pasta `anova_peso` de lugar, abra o `.Rproj` e rode o roteiro de novo. Foi preciso corrigir algum caminho? Por quê?
+3. Faça uma cópia da pasta inteira. No `relatorio.qmd` da cópia, logo depois de `base <- dados_brutos |>`, acrescente a linha `filter(peso_g > 85) |>` e clique em **Render**. O que aconteceu? Quem deu o alarme?
+4. Pegue uma pasta antiga de pesquisa, sua ou de um colega. Separe o que entra, o que faz e o que sai. O que sobrou sem lugar?
