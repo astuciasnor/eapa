@@ -14,9 +14,9 @@ posição do capítulo no livro. As pastas não mudam de número; a ordem de lei
 |---|---|---|---|---|
 | 01 | `capitulo01` | Introdução | Trilha, ClaRa, Projeto R e uma ANOVA de três jeitos | **pronto** |
 | 02 | `capitulo02` | Ambiente computacional | Instalador da Trilha, sem Rtools; tour pela tela; sai a CatalyseR | **pronto** |
-| 03 | `capitulo03` | Organização de projetos | O Projeto R de hoje: `R/analise.R` e um só QMD | próxima |
-| 04 | `capitulo06` | Planejando a pesquisa | Entram transversal, longitudinal, gradiente, impacto, monitoramento, quanto amostrar e 3 × 3 | |
-| 05 | `capitulo05` | Preparando os dados | Base Compartilhada, Bases Derivadas, ordem das categorias | |
+| 03 | `capitulo03` | Organização de projetos | O Projeto R de hoje: `R/analise.R` e um só QMD | **pronto** |
+| 04 | `capitulo06` | Planejando a pesquisa | Entram transversal, longitudinal, gradiente, impacto, monitoramento, quanto amostrar e 3 × 3 | próxima |
+| 05 | `capitulo05` | Preparando os dados | Base Compartilhada, Bases Derivadas, ordem das categorias; a limpeza da pescada-amarela, que saiu do Cap. 03 | |
 | 06 | `capitulo04` | Exploração | Telas atuais, `descrever_variaveis()` | |
 | 07 | `capitulo17` (novo) | **A.** Da amostra à conclusão | Intervalo de confiança, valor de *p*, erros e poder, com o Laboratório de conceitos | |
 | 08 | `capitulo07` | Uma e duas amostras | Entram *t* de uma amostra, *t* pareado e variâncias | |
@@ -83,6 +83,16 @@ Achados no Cap. 02 (29/12/2026), todos pequenos:
 - **Instalador.** O último passo manda baixar o Quarto em quarto.org quando não o encontra, "p/ exportar .docx". O Quarto já vem com o
   RStudio, e a Trilha não gera o Word. O aviso pode confundir o aluno.
 
+Achados no Cap. 03 (29/12/2026), no Projeto R baixado da Trilha 1.0.0:
+
+- **`imagens/LEIA-ME.txt` ensina um caminho que não funciona.** O exemplo é `![](imagens/minha_foto.jpg)`. O relatório está em
+  `relatorios/`, e o Quarto procura a partir dele: o Word sai sem a foto. O certo é `../imagens/minha_foto.jpg` (testado). O texto está em
+  `exportacao_comunicacao.R`, perto da linha 7926. Consertado isso, tirar do Cap. 03 o aviso "A imagem não apareceu?".
+- **Carimbo.** O roteiro traz "C 102,5", mas a tabela do R, ao lado, mostra `102.`, porque o *tibble* encurta. O aluno que confere
+  acha que deu diferente. O Cap. 03 explica; se o roteiro mudar, rever o capítulo.
+- **README do projeto.** Manda instalar "R, RStudio e Quarto", mas o Quarto já vem com o RStudio. E fala em "dispersão dos
+  indivíduos", quando a observação pode ser uma gaiola.
+
 ## A conferir com o professor
 
 - **Capítulo 1.** O texto diz "o botão **Adicionar ao Projeto R** o guarda". Na tela, isso é uma aba, e o botão é "Adicionar Novo
@@ -103,6 +113,9 @@ Ficam onde estão, até a arrumação geral das pastas:
 - `images/catalyser_interface.png`, `images/logo_catalyser.png` e `capitulos/capitulo02/prompt_imagem_ferramentas.md`: eram do
   capítulo 2 antigo; nenhum capítulo usa.
 - `images/pipeline_tratamento_dados.png`: nenhum capítulo usa; ver no Cap. 05.
+- `capitulos/capitulo03/prompt_imagem_estrutura.md`: era da figura antiga do capítulo 3. A nova sai de `images/gerar_estrutura_cap03.R`.
+- O capítulo 3 antigo tinha a limpeza da pescada-amarela, os formatos `.rds` e Parquet e a tabela de comandos de leitura. Para reaproveitar
+  no Cap. 05: `git show 2139299:capitulos/capitulo03/organizacao_projetos_leitura_dados.qmd`.
 - `docs/` e `index.typ`: o PDF é antigo e será refeito no Fechamento. As saídas de julho que estavam sem commit foram
   guardadas em `APOIO/temp/livro-saidas-2026-07/`, na pasta-mãe.
 
@@ -116,22 +129,31 @@ Ficam onde estão, até a arrumação geral das pastas:
   (`images/gerar_rstudio_cap02.R`). Gerado em HTML com a `clara` 0.46.0 e olhado no computador e no celular. O instalador não foi rodado
   do zero numa máquina limpa; só se conferiu que o do GitHub é igual ao da pasta.
 
+- **29/12/2026, Cap. 03.** Capítulo 3 reescrito em torno do Projeto R dos bagres, baixado da Trilha 1.0.0 e rodado: o roteiro e o Render
+  terminaram sem erro. Também foram provados, em cópias, a foto em `imagens/`, o Render com o Word aberto, o vigia `stopifnot()` e o erro do
+  `here` fora do projeto. Figura das pastas refeita e uma nova, com o Word (`images/gerar_relatorio_cap03.R`). Gerado em HTML e olhado no
+  computador e no celular. No `custom.scss`, o endereço longo das referências agora quebra no celular. O clique em Render, dentro do
+  RStudio, não foi feito: usou-se o mesmo Quarto, pela linha de comando.
+
 ## Prompt da próxima sessão
 
 ```text
-Cap. 03: Organização de projetos
-Antes de tudo, renomeie esta sessão para exatamente "Cap. 03: Organização de projetos".
+Cap. 04: Planejando a pesquisa
+Antes de tudo, renomeie esta sessão para exatamente "Cap. 04: Planejando a pesquisa".
 
 Estamos na pasta eapa/, a do livro. Leia PLANO_LIVRO.md e siga a rotina de uma sessão.
-Para a voz do livro, use ../APOIO/redacao-eapa/SKILL.md. Os capítulos 1 e 2, já prontos, servem de modelo de tom.
+Para a voz do livro, use ../APOIO/redacao-eapa/SKILL.md. Os capítulos 1, 2 e 3, já prontos, servem de modelo de tom.
 A V1 está congelada: Trilha 1.0.0 (../TRILHA) e ClaRa 0.46.0 (../ClaRa). Consulte as duas, mas não mude nada nelas.
 
-1. Reescreva o capítulo 3, "Organização de um Projeto de Análise", em torno do Projeto R que a Trilha baixa hoje:
-   dados/, R/analise.R, relatorios/relatorio.qmd, imagens/, saida/, o .Rproj e o README. Um só QMD, que vira Word.
-   Baixe um projeto de verdade (a ANOVA dos bagres, dos capítulos 1 e 2), rode e descreva o que está lá.
-2. O capítulo 2 termina prometendo abrir essa pasta "peça por peça". Comece daí.
-3. Refaça a figura da estrutura de pastas (images/estrutura_projeto.png). Tire a CatalyseR e o EAPADados.
-4. Gere só este capítulo em HTML e confira. Não gere o livro inteiro nem publique o site sem me perguntar.
+1. Reescreva o capítulo 4 do livro, que está em capitulos/capitulo06/planejando_sua_pesquisa.qmd, em torno das telas de
+   Planejando sua pesquisa, na Trilha. Abra cada tela antes de descrevê-la.
+2. Além dos delineamentos experimentais e da amostragem que já estão lá, entram: transversal, longitudinal, gradiente, impacto,
+   monitoramento, quanto amostrar e a superfície 3 × 3. Diga que análise cada delineamento indica, com o nome do menu
+   (../TRILHA/inst/app/modules/planejamento_analises.R).
+3. A ideia central é a unidade: quem é réplica de quê. A coluna "em quem você vai medir", do exercício 1 do capítulo 1, volta aqui.
+4. Tire a CatalyseR e o EAPADados do texto e das figuras. Para fotografar telas, o modelo é images/fotografar_trilha_cap02.R.
+5. Se não couber com calma numa sessão, proponha a divisão antes de escrever.
+6. Gere só este capítulo em HTML e confira. Não gere o livro inteiro nem publique o site sem me perguntar.
 
 Achou erro na Trilha ou na ClaRa? Anote no plano, para a 1.0.1. Não conserte nesta sessão.
 
