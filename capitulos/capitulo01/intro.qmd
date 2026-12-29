@@ -1,62 +1,185 @@
 ---
 title: "Introdução"
+subtitle: "Ou: como ir da pergunta ao relatório sem travar na primeira linha de código"
 lang: pt-BR
 editor_options:
   chunk_output_type: console
 ---
 
-Aprender a analisar dados em R costuma esbarrar em três obstáculos — e nenhum deles é a estatística em si.
+::: {.callout-note .destaque icon=false}
+## Já passou por isso?
 
-O primeiro é **o código que assusta**. Quem abre o R pela primeira vez encontra um cursor piscando, à espera de instruções numa sintaxe desconhecida. A folha em branco intimida, e a primeira mensagem de erro (quase sempre por uma vírgula ou um parêntese) desanima antes mesmo de a análise começar. Muita gente que entende perfeitamente um teste de hipóteses trava na hora de pedir esse teste ao computador.
+Você passou meses pesando peixes. A planilha está pronta, e o prazo do relatório está perto. Você sabe a pergunta: *a ração nova faz diferença?* Sabe até o nome do teste. Aí abre o R, e ele mostra um cursor piscando, à espera de uma ordem que você não sabe escrever.
+:::
 
-O segundo é **a fragmentação dos recursos**. O material existe, mas espalhado: um tutorial num blog, um vídeo em inglês, um pacote documentado de um jeito, um exemplo num fórum. Reunir tudo isso numa análise coerente, do dado bruto ao gráfico final, costuma dar mais trabalho do que a análise propriamente dita.
+Quem começa a analisar dados em R costuma esbarrar em três obstáculos. Nenhum deles é a estatística.
 
-O terceiro são **os exemplos genéricos**. Os conjuntos de dados clássicos do R — flores de íris, carros dos anos 1970 — dizem pouco a quem estuda peixes, tanques e capturas. Aprende-se a técnica, mas não se enxerga onde ela encaixa no próprio trabalho. A ponte entre "como se faz" e "como eu faço com os meus dados" fica por conta do leitor.
+O primeiro é **o código que assusta**. A folha em branco intimida. A primeira mensagem de erro, quase sempre por uma vírgula ou um parêntese, desanima antes de a análise começar. Muita gente entende bem um teste de hipóteses e trava na hora de pedir esse teste ao computador.
 
-## Um ecossistema, não um livro solto
+O segundo é **o material espalhado**. Há um tutorial num blog, um vídeo em inglês, um exemplo num fórum. Cada um ensina um pedaço, do seu jeito. Juntar tudo numa análise só, da planilha ao relatório, dá mais trabalho do que a própria análise.
 
-Este livro responde aos três obstáculos de uma vez, porque não vem sozinho. Ele é uma das peças de um mesmo ecossistema de ensino, pensadas para se apoiarem mutuamente (@fig-ecossistema).
+O terceiro são **os exemplos distantes**. Flores de íris e carros dos anos 1970 dizem pouco a quem estuda peixes, tanques e capturas. Você aprende a técnica, mas não vê onde ela se encaixa no seu trabalho.
 
-![O ecossistema EAPA. As análises nascem na CatalyseR, que conduz o usuário do mouse ao código; o pacote EAPADados fornece os dados reais da pesca e da aquicultura para a interface e para o livro; e este livro documenta e ensina exatamente as mesmas análises. Uma única definição de cada análise, três formas de chegar a ela.](../../images/ecossistema-eapa.png){#fig-ecossistema width=95%}
+Este livro foi escrito para tirar os três do caminho. E ele não vem sozinho.
 
-A **CatalyseR** é uma interface visual (uma IDE) que enfrenta o primeiro obstáculo de frente: o usuário realiza a análise apontando e clicando e, ao final, recebe um **Projeto R** com o script que reproduz o percurso e os documentos Quarto que geram os relatórios. É o que chamamos de *do mouse ao código*: em vez de começar pela folha em branco, começa-se pela interface e caminha-se, com segurança, até o código que sustenta o resultado.
+## Quatro peças que trabalham juntas
 
-O pacote **EAPADados** ataca o terceiro obstáculo. Em vez de flores e carros, ele traz conjuntos de dados reais da pesca e da aquicultura, com forte presença amazônica: biometrias, capturas, ensaios de ração, experimentos de cultivo. Os mesmos dados aparecem na interface, no livro e nos exercícios, instalados com um comando e acessíveis a qualquer momento.
+O livro faz parte de um conjunto de ensino. Cada peça tem um papel, e todas falam das mesmas análises (@fig-ecossistema).
 
-E **este livro** resolve o segundo obstáculo, reunindo num só lugar o que costuma estar disperso. Cada capítulo documenta uma análise do ecossistema do começo ao fim (a pergunta, a teoria essencial, o código, a interpretação e o relato), espelhando exatamente o que a CatalyseR executa. A regra que costura tudo é simples: existe **uma única definição** de cada análise; a interface a executa, o livro a ensina e o pacote fornece os dados. Nada de versões que divergem entre si.
+![As quatro peças. O livro explica as análises, a Trilha as executa por cliques, a ClaRa faz as contas e traz os dados, e o Projeto R guarda tudo no seu computador.](../../images/ecossistema-trilha.png){#fig-ecossistema width=100%}
 
-## Do clique ao projeto de pesquisa
+A **Trilha** cuida do primeiro obstáculo. Ela é um programa que abre no navegador, a partir do R, e roda no seu próprio computador. Você planeja a coleta, importa a planilha, prepara os dados, explora e analisa, tudo com o mouse. O menu segue a ordem de uma pesquisa, mas você entra no ponto em que o seu trabalho está. Daí o nome: uma trilha de análise, da pergunta ao relatório.
 
-A CatalyseR não termina quando o resultado aparece na tela. Antes do teste, o menu de preparo registra as mudanças feitas nos dados. Uma **Base Compartilhada** conserva a origem comum do estudo; quando uma pergunta exige um recorte ou uma transformação própria, nasce uma **Base Derivada**, sem alterar as demais. Mais de uma análise pode seguir desses ramos e chegar ao mesmo Projeto R, com a origem de cada resultado documentada.
+A **ClaRa** é o R escrito com clareza. É um pacote com funções em português, feitas para responder às perguntas da pesquisa. Quer comparar médias? A função se chama `comparar_medias()`. Quer as frases do relatório? `escrever_resultados()`. A ClaRa traz também os dados do curso: rações para bagres, caranguejos do mangue, capturas de pescada-amarela. É assim que o terceiro obstáculo sai do caminho.
 
-No projeto exportado, o `analise.R` funciona como fonte da verdade. É nele que o pesquisador acompanha a leitura dos dados, a exploração, o modelo, os diagnósticos, as tabelas e os gráficos. Ao fim do roteiro, uma seção reúne os números calculados e prepara os textos estatísticos usados pelos relatórios. O caderno HTML mostra o percurso completo; o documento Word apresenta a forma próxima de um artigo. A discussão e a conclusão científica permanecem sob responsabilidade de quem conhece a pergunta, o delineamento e o organismo estudado.
+O **Projeto R** é o que você leva para casa. Quando a análise termina, a Trilha entrega uma pasta com a planilha, o código comentado e um relatório que vira Word. O projeto roda sem a Trilha.
 
-Há também uma progressão planejada. Um projeto curto de estatística descritiva apresenta as pastas, os objetos e o Render com poucas linhas. A regressão linear simples acrescenta pressupostos, diagnóstico e comunicação sem trocar a estrutura que o aluno já reconhece. A cada novo método, cresce a análise; o caminho continua familiar. Assim, a CatalyseR ocupa uma ponte concreta entre estudar estatística e praticar pesquisa reprodutível: o aluno começa clicando, passa a ler o código e ganha condições de escrevê-lo.
+E **este livro** junta o que costuma estar espalhado. Cada análise aparece do começo ao fim: a pergunta, a ideia por trás da conta, o código, a leitura do resultado e a decisão que vem depois.
 
-## O que esta primeira edição cobre
+## Uma análise, três jeitos de chegar
 
-A primeira edição foi mantida enxuta de propósito. Em vez de tentar cobrir tudo superficialmente, ela se concentra nas análises já consolidadas no ecossistema e as apresenta com cuidado: a estatística descritiva e a análise exploratória, os testes *t* (uma amostra, amostras independentes e pareadas), a regressão linear e a análise de variância (ANOVA). São as fundações sobre as quais quase todo o restante se constrói. A elas somam-se alguns temas mais avançados, porém de uso corrente no dia a dia da pesquisa: a **análise multivariada**, a **regressão não linear** e a **confecção de mapas** em R. Outros assuntos (como as séries temporais) ficam registrados como próximos passos para as edições seguintes.
+Vale ver o conjunto funcionando antes de estudar qualquer detalhe. Se o R ainda não está no seu computador, apenas leia. O próximo capítulo cuida da instalação.
 
-## Para quem é, e o que esperar
+A pergunta é simples: **quatro rações para bagres levam ao mesmo peso final?** Os dados vêm de um exemplo de @bhujel2011. São 19 gaiolas. Cada uma recebeu uma ração (A, B, C ou D), e o que se anotou foi o peso médio final dos seus peixes.
 
-O livro fala a estudantes, técnicos e pesquisadores das ciências agrárias e biológicas (com destaque para a engenharia de pesca e a aquicultura), mas serve a qualquer pessoa que precise analisar dados e queira fazê-lo de forma reprodutível. Não se exige experiência prévia em programação: a abordagem *do mouse ao código* foi desenhada justamente para quem está começando. Um conhecimento mínimo do R e do RStudio ajuda, e é exatamente o que os próximos dois capítulos oferecem, ao preparar o ambiente de trabalho e a organização de um projeto de análise.
+### Com o mouse, na Trilha
 
-## Como o livro está organizado
+Na Trilha, o caminho tem três paradas:
 
-Cada capítulo segue um mesmo percurso, para que você saiba sempre onde está: parte de uma situação concreta da pesca ou da aquicultura, apresenta os dados (sempre do EAPADados), constrói a intuição do método antes da fórmula, executa a análise no R e na CatalyseR, interpreta os resultados e fecha com um relato em linguagem natural e alguns exercícios em "Para praticar". A identidade visual é constante (a paleta Ocean Gradient nas tabelas e figuras), e os blocos de código são executáveis: você pode reproduzi-los exatamente como aparecem.
+1. Em **Preparar dados › Importar dados**, escolha *Conjuntos de exemplo* e carregue `bagre_racao_isoproteica`.
+2. Em **Testes paramétricos › ANOVA de um fator**, marque `peso_g` como resposta e `racao` como grupos.
+3. Clique em **Executar análise**.
 
-Os dados usados ao longo do livro vêm do pacote `EAPADados`, que se instala diretamente do GitHub:
+A tela mostra a tabela do teste, a figura, a conferência dos pressupostos e um quadro que ajuda a ler tudo isso. A aba **Script** mostra o código que produziu o resultado. É ali que o mouse encontra o R.
+
+### Com poucas linhas, na ClaRa
+
+O código fica assim. Leia em voz alta: "pegue os bagres e compare as médias; a resposta é o peso, os grupos são as rações". O sinal `|>` entrega o que está antes dele à função que vem depois.
 
 ```{r}
-#| eval: false
-#| echo: true
+#| label: comparar
+library(clara)
 
-# instale o remotes uma vez, se ainda não tiver:
-# install.packages("remotes")
+bagres <- carregar_dados("bagre_racao_isoproteica")
 
-remotes::install_github("astuciasnor/EAPADados")
-
-library(EAPADados)
+resultado <- bagres |>
+  comparar_medias(
+    resposta          = peso_g,
+    grupos            = racao,
+    rotulo_resposta   = "Peso médio final (g)",
+    rotulo_grupos     = "Ração",
+    variancias_iguais = TRUE
+  )
 ```
 
-A partir daí, qualquer conjunto de dados do livro fica a um `data()` de distância: `data(isoproteica_bagre)`, por exemplo, traz o experimento de rações que abre o capítulo de ANOVA. A teoria de cada método é mantida no mínimo necessário, com as referências indicadas para quem quiser se aprofundar. O foco, do início ao fim, é prático: usar o R com confiança e interpretar o que ele devolve.
+O nome `resultado` agora guarda a análise inteira. Dele saem a figura, as tabelas e as frases. A figura vem primeiro (@fig-bagres), porque olhar é sempre um bom começo.
+
+```{r}
+#| label: fig-bagres
+#| fig-cap: "Peso médio final dos bagres em cada ração. Cada ponto é uma gaiola. Rações com uma letra em comum não diferiram pelo teste de Tukey."
+#| fig-width: 7
+#| fig-height: 4.5
+resultado |> grafico_medias()
+```
+
+A ração C se destaca, e nenhuma outra tem a letra dela. A tabela das médias (@tbl-bagres) mostra o mesmo em números.
+
+```{r}
+#| label: tbl-bagres
+#| tbl-cap: "Peso médio final dos bagres por ração."
+textos <- resultado |> escrever_resultados()
+
+resultado |> exibir_resumo(nota = textos$nota_tabela)
+```
+
+Agora, a parte que costuma surpreender. O parágrafo abaixo não foi digitado. A ClaRa o escreveu a partir dos dados:
+
+> `r textos$teste` `r textos$comparacoes`
+
+Se um peso mudar na planilha, basta rodar de novo: a figura, a tabela e as frases mudam juntas. Por enquanto, não se preocupe com o *F*, o *p* ou o teste de Tukey. O capítulo da ANOVA apresenta um por um.
+
+### Com o R de sempre
+
+Por trás da ClaRa roda R comum. A conta central daquela análise cabe em duas linhas:
+
+```{r}
+#| label: r-comum
+modelo <- aov(peso_g ~ racao, data = bagres)
+summary(modelo)
+```
+
+Este é o R puro, em inglês e de poucas palavras. Procure o valor de *F* na saída (`F value`): é o mesmo da frase lá de cima, só que com ponto no lugar da vírgula. A conta é uma só. O que muda é a forma de pedir e de ler.
+
+Para ver todo o R que uma função da ClaRa executa, acrescente `mostrar_codigo = TRUE` à chamada. O código aparece comentado, com os nomes das suas colunas, pronto para copiar. Você aprende R lendo a sua própria análise.
+
+## Do clique ao Projeto R
+
+Na pesquisa de verdade, uma análise raramente anda sozinha. Antes dela há uma planilha para arrumar. Depois dela vem outra pergunta.
+
+A Trilha registra cada mudança feita nos dados, na ordem em que ela deve acontecer. A planilha original não é alterada. O resultado desse preparo comum é a **Base Compartilhada**. Se uma pergunta pede um recorte próprio, como estudar só as fêmeas, você cria uma **Base Derivada**, e as outras análises seguem como estavam.
+
+Pense numa cozinha. A massa é uma só. Dela você separa uma porção para cada receita, e o recheio de uma não estraga a outra.
+
+Quando um resultado interessa, o botão **Adicionar ao Projeto R** o guarda. No fim, tudo sai numa pasta só. As peças principais são estas:
+
+```text
+dados/                     a sua planilha, como foi importada
+R/analise.R                o roteiro comentado, para estudar
+relatorios/relatorio.qmd   o relatório, que vira Word
+```
+
+O `analise.R` é o seu caderno de estudo. Ele percorre o preparo, a exploração, a análise e os diagnósticos, um passo por vez. O `relatorio.qmd` é um documento do Quarto, em que o texto e o código moram juntos. Você escreve, clica em **Render** no RStudio, e o Word nasce com as tabelas e as figuras no lugar.
+
+As frases sugeridas são um ponto de partida. A discussão e a conclusão continuam com você, que conhece a pergunta, o experimento e o animal.
+
+## O que esta edição cobre
+
+O livro segue a ordem de uma pesquisa, como o menu da Trilha. São cinco unidades (@tbl-unidades).
+
+| Unidade | A pergunta que ela responde | O que você encontra |
+|:---|:-----|:--------|
+| I. Do mouse ao código | Como preparo o meu computador e os meus arquivos? | Instalação e organização de projetos |
+| II. Antes da análise | Os meus dados vão responder à minha pergunta? | Planejamento da pesquisa, preparo e exploração dos dados |
+| III. Comparar grupos | A diferença que vejo é mais do que acaso? | Testes para médias, medianas e proporções; ANOVA, blocos, fatoriais e doses |
+| IV. Relações entre variáveis | O que muda junto, e quanto? | Correlação, regressões, curvas de crescimento, análise multivariada |
+| V. Visualização e comunicação | Como mostro o que encontrei? | Gráficos, mapas e relatórios |
+
+: As cinco unidades do livro. {#tbl-unidades tbl-colwidths="[24,36,40]"}
+
+Alguns assuntos ficaram de fora de propósito, como a previsão com séries temporais e a avaliação de estoques. Cada um pede um espaço só seu. Aqui entram as análises que mais aparecem na formação e na pesquisa em pesca e aquicultura, e todas podem ser refeitas por você.
+
+## Para quem é este livro
+
+Ele foi escrito para estudantes, técnicos e pesquisadores da pesca, da aquicultura e das áreas vizinhas. Você não precisa saber programar. Também não precisa lembrar de toda a estatística da graduação: cada método é apresentado a partir da pergunta, com a teoria necessária para usá-lo bem. As referências indicam onde ir mais fundo.
+
+Se você já programa em R, há o que aproveitar: os exemplos da área, o cuidado com o planejamento e o código comum por trás de cada função.
+
+## Como ler os capítulos
+
+Os capítulos de análise seguem quase sempre o mesmo percurso. Uma cena abre o problema. Os dados são apresentados. A ideia do método vem antes da fórmula. Depois a análise roda, os pressupostos são conferidos e o resultado vira uma frase de relatório. No fim há uma decisão a tomar, porque é para isso que se faz a conta.
+
+Leia com o R aberto e rode os exemplos. Troque uma variável e veja o que acontece. Quando esquecer o que uma função faz, pergunte ao pacote:
+
+```{r}
+#| label: pedir-ajuda
+#| eval: false
+ajuda()                  # a lista das funções
+ajuda(comparar_medias)   # o que esta faz e como usá-la
+```
+
+E quando algo der errado, porque vai dar, não desanime. A mensagem de erro faz parte da conversa com o R. Com o tempo, ela deixa de soar como bronca e vira pista.
+
+::: {.callout-tip icon=false}
+## Resumo do capítulo
+
+- A **Trilha** faz a análise por cliques, a **ClaRa** a escreve em R e em português, e o **Projeto R** guarda tudo no seu computador.
+- O mouse, a ClaRa e o R comum chegam ao **mesmo resultado**. Você escolhe por onde começar.
+- A figura, a tabela e as frases saem dos dados. Se os dados mudam, basta rodar de novo.
+- O computador faz a conta. A pergunta, o planejamento e a conclusão são seus.
+:::
+
+## Para praticar {.unnumbered}
+
+1. Escreva, numa frase, uma pergunta de pesquisa sua. Depois separe três coisas: o que você vai medir (a **resposta**), o que pode explicá-la (os **grupos** ou outra medida) e em quem você vai medir (o peixe, o tanque, a gaiola, a praia). Guarde a folha: ela volta a ser útil no capítulo de planejamento.
+2. Olhe de novo a @fig-bagres. As rações B e D têm uma letra em comum. O que isso quer dizer? E por que não quer dizer que elas são iguais?
+3. Depois de instalar tudo, no próximo capítulo, volte aqui e rode a comparação dos bagres com `mostrar_codigo = TRUE`. Encontre a linha que começa com `modelo <-`. Você já a viu neste capítulo?
