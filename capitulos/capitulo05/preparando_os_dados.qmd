@@ -68,6 +68,48 @@ Os dois defeitos dos nossos conjuntos de treino são, no fundo, violações dess
 
 Para reformatar, um par de palavras novo. Dados em formato **largo** (*wide*) têm muitas colunas e poucas linhas — uma coluna por ano, por exemplo. Dados em formato **longo** (*long*) empilham essa informação: menos colunas, mais linhas, uma linha por combinação. Arrumar dados de pesquisa é, quase sempre, ir do largo para o longo — e, às vezes, voltar um pouco. É esse vaivém que os próximos passos ensinam. E vale a intuição que guia tudo: **arrumar já é preparar a análise** — com os dados *tidy*, o gráfico e o teste vêm quase de graça.
 
+## Empilhar e alargar num exemplo minúsculo
+
+Antes de encarar a planilha de verdade, vale ver o movimento no menor exemplo possível — três tanques de tilápia e o peso médio dos peixes (em gramas), medido em três meses:
+
+```{r}
+#| label: mini-largo
+pesos <- tibble::tribble(
+  ~tanque, ~jan, ~fev, ~mar,
+  "T1",     120,  180,  240,
+  "T2",     110,  160,  210,
+  "T3",     130,  190,  250
+)
+pesos
+```
+
+Essa é uma tabela **larga**: cada mês virou uma coluna. Ótima para ler no papel, mas o R não sabe que `jan`, `fev` e `mar` são todos "mês" — para ele, são três variáveis diferentes. Se você quiser um gráfico do peso ao longo do tempo, trava: não há uma coluna "mês" nem uma coluna "peso" para pôr nos eixos.
+
+**Empilhar** resolve. A função `pivot_longer()` junta as três colunas de mês numa só, criando duas colunas novas: uma que diz **qual** mês, outra que guarda o **valor**.
+
+```{r}
+#| label: mini-longo
+longo <- pesos |>
+  pivot_longer(
+    cols = c(jan, fev, mar),   # as colunas a empilhar
+    names_to = "mes",          # onde vai o nome da coluna (jan, fev, mar)
+    values_to = "peso"         # onde vai o valor de cada célula
+  )
+longo
+```
+
+Repare: de 3 linhas passamos para 9 (três tanques × três meses), e agora existem as colunas `mes` e `peso`. Nenhuma regex à vista — quando o nome da coluna é simples (`jan`), basta dizer para onde ele vai (`names_to = "mes"`). Com esse formato **longo**, o gráfico de peso por mês sai num passo.
+
+E o caminho de volta? **Alargar** com `pivot_wider()` desfaz o empilhamento: você escolhe a coluna que vira os cabeçalhos (`names_from`) e a que preenche as células (`values_from`).
+
+```{r}
+#| label: mini-largo-de-volta
+longo |>
+  pivot_wider(names_from = mes, values_from = peso)
+```
+
+Voltamos à tabela larga do começo. É essa a dança: **`pivot_longer` empilha, `pivot_wider` alarga** — dois movimentos opostos, e você escolhe a direção conforme o que a análise pede. Na CatalyseR, no menu *Empilhar*, isso é literalmente um seletor: "Empilhar (largo → longo)" ou "Alargar (longo → largo)". Guardada a intuição, vamos ao caso real — onde o nome da coluna carrega informação (o ano e a medida grudados), e é aí que a regex entra em cena.
+
 ## Do mouse ao código: os cinco passos
 
 Agora a parte prática. Vamos percorrer os cinco passos na CatalyseR e ver o R que corresponde a cada clique.
@@ -152,6 +194,12 @@ Na CatalyseR, tudo isso vive na tela de importação — os filtros de faixa e d
 ### E o código sai pronto
 
 Este é o ponto que amarra o capítulo à filosofia do livro. A cada passo que você faz no mouse, a CatalyseR **monta o script `.R` correspondente** e o entrega para download. Você arruma clicando, entende a lógica, e leva para casa um código reproduzível — que roda igual no ano que vem, com a planilha nova, sem repetir o trabalho manual. É o "do mouse ao código" na etapa mais ingrata do fluxo, justamente a que mais se beneficia de virar código.
+
+### A tabela arrumada vira a tabela ativa
+
+Falta um detalhe importante, e ele responde a uma dúvida natural: depois de tanto trabalho arrumando, as análises passam a usar essa tabela nova? Na CatalyseR, por padrão, todo boxplot, teste ou regressão trabalha sobre os dados **como você os importou** — com a seleção de colunas, a tipagem e os filtros do painel de importação. O que você arruma aqui, no menu Arrumar, fica à parte até você dar a ordem.
+
+Essa ordem é um clique: o botão **"Usar este resultado nas análises"**. Ao apertá-lo, a tabela arrumada vira o **dataset ativo** — dali em diante, todas as análises passam a lê-la, no lugar dos dados importados. Um aviso no painel de dados mostra sempre qual tabela está ativa (*"Análises usando: resultado do Empilhar"*), e um botão devolve você aos importados quando quiser. Faz todo sentido: os testes esperam dados *tidy*, então você primeiro arruma e só então aponta as análises para a tabela pronta. É você quem decide o momento da virada.
 
 ## Regex sem susto
 

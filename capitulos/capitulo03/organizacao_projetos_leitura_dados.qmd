@@ -15,6 +15,16 @@ Três meses depois de terminar uma análise, você abre a pasta do projeto e enc
 
 Organizar um projeto não é burocracia: é o que separa uma análise que **se reproduz** de um amontoado de arquivos que só funciona na sua máquina, hoje, com sorte. Neste capítulo montamos um esqueleto simples de pastas, aprendemos a escrever caminhos que não quebram quando o projeto muda de computador, e percorremos o caminho do dado **bruto** até o dado **limpo**, pronto para analisar.
 
+## O projeto também faz parte da pesquisa {#sec-compendio-pesquisa}
+
+Imagine que um colega recebeu o seu artigo sobre morfometria de peixes e quer conferir a reta apresentada. A figura mostra a relação, mas ele ainda precisa saber quais observações entraram, como as medidas foram tratadas e qual código ajustou o modelo. Guardar esse percurso junto dos dados permite voltar do resultado às decisões que o produziram.
+
+Essa é a proposta de um **compêndio de pesquisa**: reunir os materiais digitais necessários para inspecionar, reproduzir e ampliar uma análise. @marwick2018 apresentam três princípios: uma organização reconhecível dos arquivos, a separação entre dados, métodos e saídas com suas relações explícitas, e a identificação do ambiente computacional. Embora explorem a estrutura de pacotes R, os autores explicam que esses princípios podem ser adotados em outras formas de organização.
+
+No EAPA, aplicamos essa ideia a um projeto que você consiga explicar a um colega em um minuto. Os dados originais ficam preservados; o código registra as transformações e os cálculos; os documentos apresentam os resultados. O README explica a ordem de execução. Um registro de `sessionInfo()` informa as versões do R e dos pacotes carregados; a versão do Quarto também deve acompanhar o projeto. Esse registro ajuda a investigar diferenças entre computadores, embora não reconstrua sozinho o ambiente original.
+
+Aqui, **reprodutibilidade computacional** significa conseguir recalcular os resultados com os mesmos dados e procedimentos, em um ambiente compatível. Uma análise reproduzível ainda pode conter um erro de método ou uma interpretação inadequada. Por isso, o projeto precisa tornar visíveis também as decisões de preparo, os diagnósticos e os limites da conclusão. Na pesca e na aquicultura, saber qual foi a unidade amostral continua sendo tão necessário quanto conseguir executar o código.
+
 ## Um lugar para cada coisa
 
 Pense numa cozinha profissional. Os ingredientes crus ficam de um lado, os preparados de outro, as panelas num lugar, os pratos prontos noutro. Ninguém guarda peixe fresco na gaveta dos talheres. Um projeto de análise funciona igual: cada tipo de arquivo tem seu lugar, e isso sozinho já evita metade das dores de cabeça. A @fig-estrutura mostra o esqueleto que recomendamos.
@@ -25,7 +35,7 @@ A lógica é direta. Os **dados brutos** — o arquivo exatamente como você rec
 
 E o **`README`** (aquele arquivo que parece supérfluo) é o **mapa** do projeto. Em poucas linhas, ele diz o que o projeto faz, de onde vieram os dados e como rodar a análise. Parece exagero hoje; mas é o bilhete que o seu "eu do futuro" (ou um colega que herdar o projeto) vai agradecer quando abrir a pasta sem lembrar de mais nada. Não é obrigatório para um rascunho de cinco minutos, mas é o seguro mais barato da reprodutibilidade.
 
-> **Do mouse ao código.** Quando você termina uma análise na CatalyseR e pede para **exportar o Projeto R (.zip)**, ela entrega exatamente nesse espírito: um `projeto_analise.Rproj`, a pasta `dados/` (com os dados limpos), `scripts/` (o código e as funções) e `relatorios/` (o `.qmd` e o modelo de Word), mais um `README`. A estrutura deste capítulo é a versão completa, para os seus próprios projetos; a que a IDE baixa é o subconjunto enxuto, pronto para uma análise específica.
+> **Do mouse ao código.** Quando você termina uma análise na CatalyseR e pede para **exportar o Projeto R (.zip)**, recebe dados, código R, documento Quarto, modelo de Word e um README. Você abre o projeto no RStudio, acompanha a análise e gera o relatório. Os nomes das pastas podem variar entre modelos; o que precisa permanecer reconhecível é a ligação entre a entrada, o procedimento e a saída.
 
 ## Caminhos que não quebram: o pacote `here`
 

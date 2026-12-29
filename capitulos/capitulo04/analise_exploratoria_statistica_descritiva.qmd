@@ -23,16 +23,20 @@ caranguejos <- biometria_caranguejos
 ```
 
 ::: {.callout-note .destaque icon=false}
-## Já passou por isso?
+## Você abriu a planilha. E agora?
 
-Você recebe uma planilha com quase mil caranguejos medidos no mangue de Bragança e sente o impulso de já rodar um teste, traçar uma reta, cravar uma conclusão. Calma. Antes de qualquer cálculo, há uma pergunta que decide todo o resto: **de que tipo é cada coluna desses dados?** Quem responde isso primeiro raramente erra o teste depois.
+Duzentas linhas de biometria na sua frente. Comprimento, peso, sexo, local de captura, estágio de maturação. O cursor pisca. E vem aquela dúvida que trava todo mundo no começo: por onde eu começo, e que teste eu uso? Se você já sentiu isso, este capítulo é para você.
 :::
 
-Estatística começa com curiosidade, não com fórmula. Antes de comparar médias ou ajustar modelos, a gente **olha** os dados: quantas observações há, que variáveis foram medidas, como elas se distribuem, se há buracos (valores ausentes) ou números que destoam. Essa etapa tem nome — **análise exploratória de dados** — e ela existe para uma coisa muito prática: descobrir o que os dados *permitem* perguntar. É aqui que a **estatística descritiva** entra, resumindo um monte de números em poucas medidas que cabem na cabeça.
+## Descrever é pouco. A gente vai explorar
 
-Mais do que descrever, este capítulo ensina a **reconhecer o tipo de cada variável**. Esse conhecimento é o que vai, lá na frente, dizer qual análise é possível, quais pressupostos ela exige e até como os dados deveriam ter sido coletados. Guarde essa ideia: **o tipo da variável é a bússola que aponta o teste**. Foi ela, aliás, que orientou o capítulo anterior: ao planejar a coleta, é o tipo pretendido de cada variável que já decide, desde o campo, quais análises serão possíveis.
+Descrever os dados é fazer a lista das medidas: a média deu isso, o desvio deu aquilo, o gráfico ficou assim. É um retrato parado, que não pede nenhuma decisão de você. Explorar é outra coisa. É olhar para o dado como um detetive olha para a cena: cada variável é uma pista, e o que você quer descobrir é qual análise o caso está pedindo.
 
-E é aqui que esta etapa faz jus ao nome da unidade: explorar não é enrolação antes do "trabalho de verdade" — é onde você **prepara**, uma a uma, as análises que virão. Cada resumo e cada gráfico daqui já é o rascunho de um teste adiante: o boxplot que insinua um teste *t*, a nuvem de pontos que pede uma regressão, a tabela cruzada que chama um qui-quadrado. Na CatalyseR, esse preparo tem um lugar próprio — você seleciona as variáveis, filtra o que interessa e declara o tipo de cada coluna antes de rodar qualquer análise. E há uma recompensa concreta da disciplina *tidy* que vimos ao planejar a coleta: uma planilha de Excel bem-arrumada — cada linha uma observação, cada coluna uma variável — chega **pronta** a esse painel, sem retrabalho; anotada de qualquer jeito, obriga a limpar tudo antes de começar.
+Foi John Tukey [@tukey1977] quem colocou isso em palavras: explorar dados não é um pacote de técnicas para decorar, é uma atitude, um jeito de interrogar a planilha. A média, a mediana, o desvio e o histograma continuam aqui, mas deixam de ser o ponto final. Cada tabela e cada gráfico viram uma pista que aponta para a análise seguinte.
+
+Não é só a filosofia de um autor. As diretrizes GAISE para o ensino de estatística recomendam que o aluno pratique escolher uma análise apropriada, em vez de apenas aplicar a receita que alguém já escolheu [@gaise2016]. É esse o espírito do capítulo e do menu **Explorando os Dados** da CatalyseR: a IDE sugere um caminho, mostra o código R que o produziu e deixa a decisão nas suas mãos.
+
+Uma última proteção contra atalhos: o tipo de uma variável mora na natureza do que foi medido, não no formato em que a planilha o guardou. Um código de local escrito como 1, 2 e 3 continua sendo categoria; tirar sua média não resolve pergunta alguma [@velleman1993].
 
 ## Os dados: caranguejos do mangue de Bragança
 

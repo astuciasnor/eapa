@@ -15,15 +15,23 @@ O terceiro são **os exemplos genéricos**. Os conjuntos de dados clássicos do 
 
 ## Um ecossistema, não um livro solto
 
-Este livro responde aos três obstáculos de uma vez, porque não vem sozinho. Ele é uma das três peças de um mesmo ecossistema de ensino, pensadas para se apoiarem mutuamente (@fig-ecossistema).
+Este livro responde aos três obstáculos de uma vez, porque não vem sozinho. Ele é uma das peças de um mesmo ecossistema de ensino, pensadas para se apoiarem mutuamente (@fig-ecossistema).
 
 ![O ecossistema EAPA. As análises nascem na CatalyseR, que conduz o usuário do mouse ao código; o pacote EAPADados fornece os dados reais da pesca e da aquicultura para a interface e para o livro; e este livro documenta e ensina exatamente as mesmas análises. Uma única definição de cada análise, três formas de chegar a ela.](../../images/ecossistema-eapa.png){#fig-ecossistema width=95%}
 
-A **CatalyseR** é uma interface visual (uma IDE) que enfrenta o primeiro obstáculo de frente: o usuário realiza a análise apontando e clicando, e a interface, ao final, entrega o **script R** que reproduz tudo, além de um relatório pronto. É o que chamamos de *do mouse ao código*: em vez de começar pela folha em branco, começa-se pelo resultado e caminha-se, com segurança, até o código que o gerou.
+A **CatalyseR** é uma interface visual (uma IDE) que enfrenta o primeiro obstáculo de frente: o usuário realiza a análise apontando e clicando e, ao final, recebe um **Projeto R** com o script que reproduz o percurso e os documentos Quarto que geram os relatórios. É o que chamamos de *do mouse ao código*: em vez de começar pela folha em branco, começa-se pela interface e caminha-se, com segurança, até o código que sustenta o resultado.
 
 O pacote **EAPADados** ataca o terceiro obstáculo. Em vez de flores e carros, ele traz conjuntos de dados reais da pesca e da aquicultura, com forte presença amazônica: biometrias, capturas, ensaios de ração, experimentos de cultivo. Os mesmos dados aparecem na interface, no livro e nos exercícios, instalados com um comando e acessíveis a qualquer momento.
 
 E **este livro** resolve o segundo obstáculo, reunindo num só lugar o que costuma estar disperso. Cada capítulo documenta uma análise do ecossistema do começo ao fim (a pergunta, a teoria essencial, o código, a interpretação e o relato), espelhando exatamente o que a CatalyseR executa. A regra que costura tudo é simples: existe **uma única definição** de cada análise; a interface a executa, o livro a ensina e o pacote fornece os dados. Nada de versões que divergem entre si.
+
+## Do clique ao projeto de pesquisa
+
+A CatalyseR não termina quando o resultado aparece na tela. Antes do teste, o menu de preparo registra as mudanças feitas nos dados. Uma **Base Compartilhada** conserva a origem comum do estudo; quando uma pergunta exige um recorte ou uma transformação própria, nasce uma **Base Derivada**, sem alterar as demais. Mais de uma análise pode seguir desses ramos e chegar ao mesmo Projeto R, com a origem de cada resultado documentada.
+
+No projeto exportado, o `analise.R` funciona como fonte da verdade. É nele que o pesquisador acompanha a leitura dos dados, a exploração, o modelo, os diagnósticos, as tabelas e os gráficos. Ao fim do roteiro, uma seção reúne os números calculados e prepara os textos estatísticos usados pelos relatórios. O caderno HTML mostra o percurso completo; o documento Word apresenta a forma próxima de um artigo. A discussão e a conclusão científica permanecem sob responsabilidade de quem conhece a pergunta, o delineamento e o organismo estudado.
+
+Há também uma progressão planejada. Um projeto curto de estatística descritiva apresenta as pastas, os objetos e o Render com poucas linhas. A regressão linear simples acrescenta pressupostos, diagnóstico e comunicação sem trocar a estrutura que o aluno já reconhece. A cada novo método, cresce a análise; o caminho continua familiar. Assim, a CatalyseR ocupa uma ponte concreta entre estudar estatística e praticar pesquisa reprodutível: o aluno começa clicando, passa a ler o código e ganha condições de escrevê-lo.
 
 ## O que esta primeira edição cobre
 
@@ -51,4 +59,4 @@ remotes::install_github("astuciasnor/EAPADados")
 library(EAPADados)
 ```
 
-A partir daí, qualquer conjunto de dados do livro fica a um `data()` de distância: `data(isoproteica_bagre)`, por exemplo, traz o experimento de rações que abre o capítulo de ANOVA. A teoria de cada método é mantida no mínimo necessário, com as referências indicadas para quem quiser se aprofundar. O foco, do início ao fim, é prático: usar o R com confiança e interpretar o que ele devolve.`data()` de distância: `data(isoproteica_bagre)`, por exemplo, traz o experimento de rações que abre o capítulo de ANOVA. A teoria de cada método é mantida no mínimo necessário, com as referên
+A partir daí, qualquer conjunto de dados do livro fica a um `data()` de distância: `data(isoproteica_bagre)`, por exemplo, traz o experimento de rações que abre o capítulo de ANOVA. A teoria de cada método é mantida no mínimo necessário, com as referências indicadas para quem quiser se aprofundar. O foco, do início ao fim, é prático: usar o R com confiança e interpretar o que ele devolve.

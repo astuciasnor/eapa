@@ -27,11 +27,11 @@ data(artemia)
 A análise está pronta na tela: o teste deu significativo, o gráfico ficou bom, o número está ali. Aí vem a parte que ninguém ensina — **transformar isso num relatório** que outra pessoa entenda. E começa o sofrimento: copiar o *p*-valor na mão (e errar uma casa decimal), colar o gráfico que descola na próxima edição, reescrever a mesma frase de conclusão pela milésima vez. Há um jeito melhor: deixar o **relatório nascer da própria análise**, com exatamente o que aquela análise precisa mostrar — nem mais, nem menos.
 :::
 
-Este é o último capítulo, e fecha o ciclo do livro: a estatística que começou no **mouse** (na IDE CatalyseR) e passou pelo **código** (no R) termina aqui, num **relatório reproduzível**. A ferramenta é o **Quarto**: um documento único que junta **texto**, **código** e **resultados** e os transforma em HTML, PDF ou Word — sempre atualizados, porque os números e gráficos são gerados na hora, a partir dos dados, e não copiados à mão.
+Este é o último capítulo, e fecha o ciclo do livro: a estatística que começou no **mouse** (na IDE CatalyseR) e passou pelo **código** (no R) termina aqui, num **relatório reproduzível**. A ferramenta é o **Quarto**: seus documentos combinam texto com código executável e apresentam os resultados em HTML, PDF ou Word. Os cálculos podem estar no próprio documento ou em um script R chamado por ele. Ao executar novamente o trabalho, atualizamos os números e gráficos a partir dos dados.
 
 ## O relatório certo para cada análise
 
-Aqui está a ideia central deste capítulo, e o princípio que guia a CatalyseR: **cada análise pede uma saída específica**. Um teste *t* não se comunica com as mesmas peças de uma regressão. Comunicar bem é entregar **exatamente os resultados que aquela análise exige** — e a IDE sabe disso: quando você termina uma análise e pede o relatório, ela gera um `.docx` **sob medida** para aquele método.
+Aqui está a ideia central deste capítulo, e o princípio que guia a CatalyseR: **cada análise pede uma saída específica**. Um teste *t* não se comunica com as mesmas peças de uma regressão. A IDE organiza essas peças no Projeto R exportado; no RStudio, você revisa o texto e renderiza o documento para gerar o Word.
 
 E o que cada análise exige se resume, quase sempre, a **três peças**:
 
@@ -75,12 +75,30 @@ Repare no ponto-chave: **você não digitou nenhum número**. O *p*-valor da fra
 
 Quando você conclui uma análise na IDE e clica em **Exportar Projeto Consolidado**, ela não entrega só um arquivo: entrega um **Projeto R** (`.zip`) organizado, pronto para abrir no RStudio e renderizar. Lá dentro estão:
 
-- os **dados** já tratados (em `.rda`);
-- os **scripts** R numerados que reproduzem a análise;
-- um **`relatorio.qmd`** — o documento Quarto com o texto, o código e as chamadas às funções canônicas (`relatar_*`, `mostrar_*`, `flextable_ocean`);
+- os **dados** de entrada e as bases preparadas em `.rds`;
+- o **`R/analise.R`**, comentado, e as funções de apoio;
+- um **`relatorio.qmd`** — o documento Quarto com o texto e os chunks de análise e apresentação;
 - um **`custom-reference.docx`** — o modelo de formatação para a saída em Word.
 
 Ou seja: a IDE faz a análise no mouse e te entrega o **código que a reproduz** e o **relatório que a comunica**. Você sai com tudo na mão, podendo ajustar o texto, reexecutar e gerar a versão final.
+
+## Uma análise, dois documentos {#sec-analise-dois-documentos}
+
+A ideia de compêndio de pesquisa, apresentada na @sec-compendio-pesquisa, também orienta a comunicação. O artigo científico apresenta a pergunta, os métodos e as evidências que sustentam a conclusão. O caderno completo permite acompanhar a exploração e os diagnósticos que ajudaram a avaliar essa conclusão. Ambos fazem parte do mesmo projeto.
+
+Para facilitar a leitura e a edição, adotamos como direção para a próxima estrutura do EAPA **um script analítico e dois documentos Quarto separados**. A migração do exportador da CatalyseR para essa estrutura ainda está pendente. Essa é uma escolha didática nossa, inspirada nos princípios de organização discutidos por @marwick2018.
+
+O aluno percorre os cálculos em `R/analise.R`, com comentários sobre o que cada etapa faz e por que ela é necessária. Em `relatorios/relatorio_completo.qmd`, encontra o percurso explicado: pergunta, preparo, exploração, ajuste, diagnósticos e interpretação, com saída em HTML. Em `relatorios/relatorio_artigo.qmd`, escreve a versão destinada ao leitor, com Introdução, Material e métodos, Resultados, Discussão, Conclusão e Referências, com saída em Word.
+
+Os dois documentos chamam o mesmo script e apresentam os objetos que ele produz. O Quarto ainda tem pequenos trechos de código para mostrar uma tabela, uma figura ou um número no texto; as decisões de análise e os cálculos permanecem no R. Assim, uma alteração deliberada no modelo tem um lugar definido para ser feita. Cada documento deve poder ser gerado numa sessão nova, seguindo as instruções do projeto.
+
+No fim do `analise.R`, uma seção própria prepara os textos que serão usados nos relatórios. Ela aparece depois da exploração, do ajuste, dos diagnósticos, das tabelas e dos gráficos: nesse ponto, todos os objetos de que as frases dependem já existem, e o pesquisador teve oportunidade de examinar as evidências. A seção organiza num só lugar números que, durante a execução, apareceram em diferentes saídas do console. Ela produz uma **síntese estatística**, não uma conclusão científica automática.
+
+Com essa ponte pronta, os documentos Quarto podem permanecer enxutos. Seus poucos chunks carregam a análise e apresentam os objetos necessários; não recalculam o modelo nem escondem uma segunda versão do procedimento. O script explica e calcula. Os relatórios selecionam, contextualizam e comunicam. A separação reduz a duplicação e deixa claro onde corrigir um cálculo e onde amadurecer uma interpretação.
+
+Na regressão com `morfometria_barbo`, por exemplo, o HTML pode explicar o que procurar no gráfico de resíduos e como investigar uma observação influente. O artigo apresenta os coeficientes, a incerteza e os resultados relevantes dessa avaliação. Um problema de diagnóstico que limite a conclusão precisa aparecer também no artigo, mesmo que o percurso detalhado fique no caderno.
+
+Essa separação ajuda você a aprender duas tarefas complementares: **programar uma análise que outra pessoa consiga executar e escrever uma interpretação que ela consiga avaliar**. Os textos sugeridos pela CatalyseR servem de ponto de partida; cabe ao pesquisador relacioná-los ao delineamento, às unidades das variáveis e à pergunta biológica.
 
 ## O motor: Quarto → Word com um modelo ABNT
 
@@ -104,12 +122,12 @@ O `custom-reference.docx` é um documento Word "vazio" que carrega a identidade 
 quarto render relatorio.qmd --to docx
 ```
 
-Por baixo dos panos, a IDE monta num diretório temporário o `relatorio.qmd` + o `custom-reference.docx` + os dados (`.rda`) + os scripts, substitui as variáveis (qual análise, quais dados, quais rótulos) e roda esse `quarto render`. O resultado é um relatório Word com cara de publicação — o relato, a tabela Ocean e a figura, na ordem certa, com a formatação certa.
+A CatalyseR reúne o documento Quarto, o modelo de Word, os dados e o código no projeto exportado. A renderização acontece no ambiente do pesquisador, depois da revisão do texto. O resultado reúne relato, tabela e figura com a formatação definida pelo modelo.
 
 ::: {.callout-tip .destaque icon="false"}
 ## A regra de ouro do relatório reproduzível
 
-Nunca digite um resultado à mão. Todo número que aparece no texto deve vir de uma chamada de código (`r knitr::inline_expr("relatar_teste_t_ind(...)")`), e toda tabela e figura devem ser geradas no próprio documento. Assim, o relatório nunca "mente" — ele é, por construção, fiel aos dados.
+Vincule os resultados numéricos do texto aos objetos da análise, usando código inline, como `r knitr::inline_expr("relatar_teste_t_ind(...)")`. Tabelas e figuras também devem vir desses objetos. Isso reduz erros de transcrição e facilita a atualização, mas a escolha do método, a interpretação e a coerência das conclusões continuam exigindo revisão do pesquisador.
 :::
 
 ## Um relatório para cada análise

@@ -32,7 +32,9 @@ data(pinguins)
 Você tem os dados na mão, a análise pronta, e na hora de mostrar o resultado bate a dúvida: barras ou linhas? pizza ou colunas? Escolher o gráfico errado é como contar uma boa história no tom errado — a informação está lá, mas ninguém entende. Este capítulo é um catálogo prático: para cada pergunta, o gráfico certo e o código que o desenha.
 :::
 
-Na Unidade II, os gráficos foram **pistas** — o histograma sussurrando normalidade, o boxplot insinuando diferença de médias. Aqui o objetivo é outro: **comunicar**. É o mesmo espírito do menu *Visualizando Dados* da IDE CatalyseR, que monta gráfico de dispersão, de linhas e de barras apontando e clicando — e entrega o código `ggplot2` por trás. Vamos percorrer essa galeria e ampliá-la, agrupando os gráficos pela **pergunta** que cada um responde.
+Na Unidade II, os gráficos foram **pistas** — o histograma sussurrando normalidade, o boxplot insinuando diferença de médias. Aqui o objetivo é outro: **comunicar**. É o mesmo espírito do menu *Exploração Visual dos Dados* da IDE CatalyseR, que monta gráficos apontando e clicando — e entrega o código `ggplot2` por trás. Vamos percorrer essa galeria e ampliá-la, agrupando os gráficos pela **pergunta** que cada um responde.
+
+Essa organização por intenção, e a ideia de que um gráfico começa por uma boa pergunta, foram inspiradas em *R for Data Science* [@wickham2023r4ds]. A CatalyseR traduz essa conversa para o percurso do aluno: primeiro observar, depois decidir se vale comparar, testar ou modelar.
 
 Todos seguem a mesma gramática do `ggplot2`: você começa com os dados e um `aes()` (o que vai em cada eixo, cor, grupo), e empilha **camadas** (`geom_*`) com `+`. Trocar o tipo de gráfico é, quase sempre, trocar uma camada.
 
