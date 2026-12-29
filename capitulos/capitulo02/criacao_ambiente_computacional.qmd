@@ -1,154 +1,260 @@
 ---
 title: "Criação do Ambiente Computacional"
-subtitle: "Ou: como montar a sua bancada de análise uma vez — e nunca mais brigar com instalação"
+subtitle: "Ou: como montar a bancada uma vez e passar a pensar só nos dados"
 lang: pt-BR
+lightbox: true
+editor_options:
+  chunk_output_type: console
 ---
 
 ::: {.callout-note .destaque icon=false}
 ## Já passou por isso?
 
-Você sentou para fazer uma análise simples — comparar o peso de peixes de dois cultivos — e, antes de qualquer estatística, perdeu a tarde com mensagens de erro vermelhas, pacote que não instala, "Rtools não encontrado". Quando o ambiente finalmente funcionou, a vontade de analisar já tinha ido embora. A boa notícia: isso se resolve **uma vez**. Depois, a bancada está pronta e você só pensa nos dados.
+Você separou a tarde para comparar o peso dos peixes de dois tanques. Às cinco horas, ainda não havia comparado nada. O programa pedia outro programa, a tela se encheu de letras vermelhas, e o vídeo que ensinava a instalar era de 2017.
 :::
 
-Neste livro, a estatística começa no **mouse** (na IDE CatalyseR) e termina no **código**, dentro do R. Para que essa ponte funcione, precisamos de uma bancada bem montada. Este capítulo monta essa bancada no Windows, peça por peça, e deixa tudo testado. Não é a parte glamourosa, mas é a que evita dor de cabeça em todos os capítulos seguintes.
+Instalar programas não ensina estatística. Mas, sem isso, o resto do livro fica só no papel. A boa notícia é que se faz uma vez, e o caminho é curto: dois instaladores comuns, uma linha de código e um café enquanto a internet trabalha.
 
-## As quatro peças (e o que cada uma faz)
+No fim do capítulo, a Trilha estará aberta no seu computador, você saberá andar por ela e terá trocado as primeiras palavras com o R.
 
-Pense numa oficina. Você não usa uma ferramenta só; usa um conjunto que conversa entre si. Nossa oficina de análise tem quatro peças:
+## O que vai na bancada
 
-O **R** é o **motor**: a linguagem que faz as contas, ajusta os modelos e desenha os gráficos. O **RStudio** é o **painel de controle**: a tela confortável de onde você dirige o motor, vê os dados, os gráficos e os resultados lado a lado. O **Rtools** é a **caixa de ferramentas de fábrica** do Windows: alguns pacotes do R chegam "em peças" e precisam ser montados (compilados) na sua máquina; sem o Rtools, eles não montam. E o **Quarto** é a **gráfica**: transforma a sua análise (texto + código + resultados) em um relatório bonito, em PDF, Word ou página web.
+Pense na cozinha de um restaurante. O **R** é o fogão: é nele que tudo se cozinha. Ele é uma linguagem feita para analisar dados, gratuita e aberta. O **RStudio** é a bancada em volta do fogão, com as panelas à mão. É a janela de onde você conversa com o R, guarda o código e vê as figuras.
 
-> **Por que o Rtools só no Windows?** No macOS e no Linux a "caixa de ferramentas" de compilação já costuma vir com o sistema. No Windows, ela é instalada à parte; por isso este capítulo dá atenção especial a ela.
+A **ClaRa** é o caderno de receitas em português. A **Trilha** é o salão: você escolhe no cardápio, com o mouse, e o pedido vai para a mesma cozinha. As duas são **pacotes**, nome que o R dá aos conjuntos de funções que se acrescentam a ele.
 
-## Instalando, na ordem certa
+Falta o **Quarto**, que transforma texto e código num relatório. Ele já vem dentro do RStudio. Não é preciso baixar nada.
 
-A ordem importa: o Rtools precisa **casar** com a versão do R. Instale assim:
+Você instala dois programas, e um instalador cuida dos pacotes (@tbl-bancada).
 
-1. **R**: baixe a versão mais recente em [cran.r-project.org](https://cran.r-project.org) (Windows → *base* → *Download R for Windows*). Anote a versão (ex.: 4.x).
-2. **RStudio**: baixe o *RStudio Desktop* (gratuito) em [posit.co/download/rstudio-desktop](https://posit.co/download/rstudio-desktop). Ele encontra o R automaticamente.
-3. **Rtools**: baixe a versão de Rtools **correspondente à do seu R** em [cran.r-project.org/bin/windows/Rtools](https://cran.r-project.org/bin/windows/Rtools/). Aceite as opções padrão do instalador.
-4. **Quarto**: baixe em [quarto.org/docs/get-started](https://quarto.org/docs/get-started/). O RStudio recente já vem com Quarto embutido, mas instalar a versão oficial garante o motor mais novo.
+| O que é | Para que serve | Como chega ao computador |
+|:---|:------|:------|
+| R | Faz as contas e as figuras | Você baixa e instala |
+| RStudio, com o Quarto | É a janela de trabalho e gera o relatório | Você baixa e instala |
+| ClaRa | Traz as funções em português e os dados do curso | O instalador da Trilha a traz |
+| Trilha | Faz as análises na tela, por cliques | O instalador da Trilha |
 
-Feche e reabra o RStudio depois de instalar o Rtools: assim ele "enxerga" a caixa de ferramentas nova.
+: A bancada do livro. {#tbl-bancada tbl-colwidths="[24,40,36]"}
 
-::: {.callout-important .destaque icon=false}
-## Atenção no Windows: biblioteca gravável e instalação como administrador
+Talvez um tutorial antigo mande instalar também o Rtools ou o Git. Para este livro, você não precisa de nenhum dos dois.
 
-Duas precauções evitam a maioria das dores de cabeça com permissões no Windows.
+## Primeiro, o R e o RStudio
 
-Primeiro, **instale o R numa pasta gravável**. No caminho padrão (`C:\Program Files\R\...`), a pasta da biblioteca de pacotes fica protegida pelo sistema, e o `install.packages()` acaba caindo numa "biblioteca pessoal" escondida — ou falhando com erros de permissão (`'lib = ...' is not writable`). A solução mais tranquila é criar uma pasta simples, como **`C:\R`**, e apontar o instalador do R para ela (no instalador, troque o diretório de destino para `C:\R\R-4.x.x`). Assim a sua biblioteca fica sob seu controle, sem pedir privilégios a cada novo pacote.
+A ordem importa: o RStudio procura o R assim que abre. Por isso o R vem antes.
 
-Segundo, **instale as quatro peças como administrador** (clique com o botão direito no instalador → *Executar como administrador*): o **R**, o **RStudio**, o **Rtools** e o **Quarto**. Isso garante que os atalhos, as variáveis de ambiente e o registro do Windows fiquem corretos para todos os programas se encontrarem.
+1. **R.** Entre em <https://cran.r-project.org/bin/windows/base/> e clique no link de download, no alto da página. Abra o arquivo baixado e aceite o que o instalador sugerir.
+2. **RStudio.** Entre em <https://posit.co/download/rstudio-desktop/> e baixe o RStudio Desktop, que é gratuito. Instale do mesmo jeito.
 
-Se, mesmo assim, a pasta `...\R\R-4.x.x` continuar protegida, abra as **Propriedades** dela → aba *Segurança* e conceda **Controle total** (escrita) ao seu usuário.
+Os endereços e as telas deste capítulo são do Windows. No Mac, o R está em <https://cran.r-project.org/bin/macosx/>, e o resto do caminho é o mesmo.
+
+Agora abra o **RStudio**, e não o R. Os dois ícones se parecem, e quase todo mundo erra na primeira vez.
+
+### As quatro áreas do RStudio
+
+A janela do RStudio se divide em quatro áreas (@fig-rstudio). Na primeira vez aparecem só três. O editor surge quando você abre um arquivo, em *File › New File › R Script*.
+
+![As quatro áreas do RStudio, na posição em que costumam aparecer.](../../images/rstudio-areas.png){#fig-rstudio width=85%}
+
+O **Console** é onde o R escuta. Você digita uma linha ao lado do sinal `>`, tecla Enter, e ele responde. O que se digita ali se perde na conversa. O que você quer guardar vai para o **Editor**, num arquivo. Para mandar uma linha do Editor ao Console, deixe o cursor nela e tecle **Ctrl+Enter**.
+
+### Se você já tinha o R
+
+Confira a versão. Digite no Console:
+
+```{r}
+#| label: versao-r
+#| eval: false
+R.version.string
+```
+
+A Trilha pede o **R 4.5 ou mais novo**. Se o seu for mais antigo, instale o atual sem apagar o outro. Depois, em *Tools › Global Options › General › R version*, veja se o RStudio está usando o novo.
+
+## Depois, a Trilha e a ClaRa
+
+Aqui basta uma linha. Ela busca o instalador na internet e o executa. Copie, cole no Console e tecle Enter:
+
+::: {.quebrar-linha}
+```{r}
+#| label: instalar
+#| eval: false
+source("https://raw.githubusercontent.com/cluberufpa/trilha/main/instalar_trilha.R")
+```
 :::
 
+Leva de 5 a 15 minutos, conforme a internet. O instalador baixa cerca de 150 pacotes do R, depois a ClaRa e, por fim, a Trilha. Muitas linhas vão passar pela tela, algumas em vermelho. No Console, vermelho nem sempre é erro: é a cor de quase todo aviso.
 
-## Testando o Rtools (com um único pacote)
+O que vale é o **Resumo**, no fim:
 
-Não confie; **verifique**. Em vez de descobrir que o Rtools não funciona só lá na frente, testamos agora. Instalamos **um** pacote — o `pkgbuild` — e pedimos a ele que tente compilar um programinha. Se a oficina estiver completa, ele responde que sim.
+- **"✓ Tudo pronto!"** quer dizer que está instalado.
+- **"✗ Nao foi possivel instalar"** vem com o nome do que faltou. Rode a mesma linha de novo. O instalador aproveita o que já baixou.
 
-```{r}
-#| eval: false
-install.packages("pkgbuild")
-pkgbuild::has_build_tools(debug = TRUE)
-```
+### Quando aparece uma mensagem
 
-Se aparecer `TRUE` (e nenhuma reclamação sobre ferramentas ausentes), o Rtools está pronto.
+Algumas mensagens são comuns, e quase todas têm saída simples (@tbl-mensagens).
 
-E não se preocupe: o `pkgbuild` não é um pacote "descartável". Ele é justamente a engrenagem que o `remotes` e o `devtools` usam para **construir pacotes a partir do código-fonte**, exatamente o que acontece quando você instala um pacote do GitHub (como o `EAPADados`, daqui a pouco) ou um pacote escrito em C/C++. É nesses casos que o Rtools entra em ação. Pacotes que já chegam prontos (binários do CRAN, como o `jsonlite`) ou feitos só em R (como o `psych`) **não** exercitam o Rtools; por isso o teste do `pkgbuild`, que compila um programinha de verdade, é o mais confiável de todos.
+| A mensagem fala em... | O que fazer |
+|:-----|:------|
+| *Rtools is required* | Ignore. Não instale nada. |
+| *Would you like to use a personal library?* | Clique em **Yes**. O R vai guardar os pacotes numa pasta sua. |
+| *Updating Loaded Packages* ou *restart R prior to install* | Clique em **Yes**. Quando o R reiniciar, rode a linha de novo. |
+| *Permission denied*, *cannot remove prior installation* ou pacotes abertos nesta sessão | Feche o RStudio por completo, abra outra vez e rode a linha de novo. |
+| *Timeout* ou *Failure when receiving data* | A internet caiu no meio. Rode a linha de novo. |
+| Faixa amarela pedindo **rmarkdown** ou **knitr** | Clique em **Install**. |
 
-## Os pacotes do ambiente de análise
+: Mensagens comuns na instalação. {#tbl-mensagens tbl-colwidths="[48,52]"}
 
-O R "puro" já faz muita coisa, mas o trabalho fica bem mais agradável com alguns pacotes de apoio. Estes são os do **ambiente geral**, que você vai usar o tempo todo, em quase todos os capítulos:
+Se nada disso resolver, fotografe o Resumo e mostre a quem possa ajudar. Uma foto da mensagem vale mais do que "deu erro".
 
-```{r}
-#| eval: false
-install.packages(c(
-  "tidyverse",  # manipular dados e fazer gráficos (dplyr, ggplot2, tidyr, readr...)
-  "ggpubr",     # gráficos prontos para publicação, com aparência limpa
-  "readxl",     # ler planilhas .xlsx
-  "janitor",    # limpar nomes de colunas (clean_names) e arrumar tabelas
-  "rio",        # importar/exportar vários formatos com um comando só
-  "here",       # montar caminhos a partir da raiz do projeto
-  "rprojroot",  # localizar a raiz do projeto (motor por trás do here)
-  "fs"          # manipular arquivos e pastas de forma robusta e multiplataforma
-))
-```
+### Quando sair uma versão nova
 
-Os três últimos (`here`, `rprojroot` e `fs`) merecem uma palavra, porque são a base da **reprodutibilidade**. Em vez de escrever caminhos fixos como `C:/Users/voce/dados/peixes.csv` (que quebram no computador de qualquer outra pessoa), eles encontram a **raiz do projeto** e montam caminhos relativos que funcionam em qualquer máquina e em qualquer sistema. Você vai usá-los já no próximo capítulo, quando organizarmos um projeto de análise de verdade.
+A mesma linha que instala também atualiza. Antes, feche a Trilha e reinicie o R, em *Session › Restart R*. O atalho é **Ctrl+Shift+F10**. Um pacote em uso não pode ser trocado, assim como não se troca o pneu com o carro andando.
 
-> **Atenção ao escopo.** Aqui ficam só os pacotes de uso **geral**. Os pacotes de **dependência** do `EAPADados` e da CatalyseR vêm junto quando você instala esses dois (próxima seção); não precisa instalar à mão. E os pacotes **específicos de um capítulo** (por exemplo, `sf`/`leaflet` para mapas, ou `forecast` para séries temporais) são pesados e nem todo leitor vai usar: instale-os **quando chegar ao capítulo**, não agora. À medida que o livro crescer, esta lista geral pode ganhar um ou outro item, mas o princípio continua: a bancada geral leve, o específico sob demanda.
+## Um passeio pela Trilha
 
-## O pacote do livro: EAPADados
-
-Todos os exemplos deste livro usam dados reais de pesca e aquicultura, reunidos no pacote **`EAPADados`**. Ele não está no CRAN; instalamos direto do GitHub com a ajuda do `remotes`:
+Para abrir a Trilha, hoje e nas próximas vezes, digite no Console:
 
 ```{r}
+#| label: abrir
 #| eval: false
-install.packages("remotes")
-remotes::install_github("astuciasnor/EAPADados")
+trilha::run_app()
 ```
 
-Pronto: a partir daqui, sempre que um capítulo disser `data(nome)` ou
-`EAPADados::nome`, os dados estarão à mão. Falta a última peça, e a mais
-importante para este livro: a **CatalyseR**, a IDE que abre a análise no mouse.
+Ela abre no navegador, mas não é um site. O endereço, algo como `127.0.0.1`, é o do seu próprio computador. As contas rodam nele, e os seus dados não saem dele.
 
-## A IDE do livro: instalando a CatalyseR
+Enquanto a Trilha está aberta, o Console fica ocupado com ela. É assim mesmo. Para encerrar, feche a aba do navegador e clique no botão vermelho **Stop**, no alto do Console.
 
-A **CatalyseR** (@fig-logo-catalyser) é o coração do nosso método: é nela que você faz a análise apontando e clicando e, ao final, leva embora o **script R** que a reproduz e um **relatório pronto**. Como o `EAPADados`, ela também mora no GitHub e não no CRAN. Mas, diferente de um pacote de dados, a CatalyseR é um **aplicativo** (construído em Shiny) e traz mais dependências junto; por isso vale instalar com um pouco de cuidado, para não tropeçar.
+### O menu
 
-![A logo da CatalyseR, a IDE que abre a análise no mouse.](../../images/logo_catalyser.png){#fig-logo-catalyser width=25% fig-align="center"}
+O menu fica à esquerda e segue a ordem de uma pesquisa: planejar, preparar e explorar, analisar, comunicar. No fim está o que ajuda a aprender. Clique num nome, e a lista das telas se abre ao lado (@fig-trilha-menu).
 
-O segredo para a instalação não falhar é um só: **comece numa sessão limpa e com os utilitários atualizados**. Boa parte dos erros ao instalar pacotes do GitHub não vem do pacote em si, mas de uma engrenagem auxiliar **desatualizada e já carregada** na memória do R. O exemplo mais comum é o pacote `xfun` (uma peça que o `knitr` e o `markdown` usam para gerar relatórios): se uma versão antiga dele já estiver carregada, o R interrompe a instalação com mensagens como *"namespace 'xfun' x.y is being loaded, but >= a.b is required"* ou *"cannot remove prior installation of package 'xfun'"*. A cura é simples: atualizar esses utilitários antes, numa sessão recém-aberta.
+![O menu da Trilha, com a lista de Testes paramétricos aberta. O campo de busca filtra as telas daquele menu.](../../images/trilha_menu.png){#fig-trilha-menu width=100%}
 
-Faça assim, em uma sessão nova do R (no RStudio, menu *Session → Restart R*), **sem carregar nenhum pacote ainda**:
+Neste livro, o caminho até uma tela aparece assim: **Testes paramétricos › ANOVA de um fator**. O primeiro nome é o do menu; o segundo, o da tela. Ninguém precisa decorar a lista. Cada capítulo diz aonde ir.
+
+Se a tela do seu computador for pequena, o botão com três riscos, ao lado do nome Trilha, recolhe o menu e abre espaço.
+
+### Os dados
+
+Toda análise começa em **Preparar dados › Importar dados** (@fig-trilha-importar). Você pode abrir uma planilha sua ou um dos *Conjuntos de exemplo*. São os mesmos dados que a ClaRa traz, e é com eles que o livro trabalha.
+
+![A tela Importar dados, com o conjunto dos bagres do capítulo 1.](../../images/trilha_importar.png){#fig-trilha-importar width=100%}
+
+Leia a tela da esquerda para a direita. À esquerda, você escolhe. No centro, vê os dados. À direita, o panorama conta quantas colunas são números, quantas são categorias e se falta alguma coisa. No exemplo há 19 linhas, uma por gaiola, e nenhuma célula vazia.
+
+### A análise
+
+As telas de análise repetem esse desenho. Quem aprende uma já sabe andar pelas outras. A @fig-trilha-anova mostra a comparação das quatro rações do capítulo 1.
+
+![A tela ANOVA de um fator, depois de clicar em Executar análise.](../../images/trilha_anova.png){#fig-trilha-anova width=100%}
+
+À esquerda ficam as escolhas: a resposta, os grupos, o método. Logo abaixo delas, fora da foto, está o botão **Executar análise**. Nada é calculado antes do clique, e assim você tem tempo de pensar no que pediu.
+
+No centro está o resultado, dividido em abas. A última, **Script**, mostra o código em ClaRa que acabou de rodar. À direita, você dá nomes legíveis às variáveis. O computador se contenta com `peso_g`. O leitor do seu relatório prefere "Peso médio final (g)".
+
+### O Projeto R
+
+No alto da tela de análise há uma segunda aba, **2. Adicionar ao Projeto R**. Quando o resultado interessa, abra essa aba e clique em **Adicionar Novo Resultado**. Você pode guardar quantas análises quiser.
+
+No fim, vá a **Comunicação de resultados › Montar o Projeto R**. Na aba **4. Saída planejada** está o botão que entrega tudo (@fig-trilha-projeto).
+
+![A tela Montar o Projeto R, com uma análise guardada e pronta para baixar.](../../images/trilha_projeto.png){#fig-trilha-projeto width=100%}
+
+O arquivo baixado é uma pasta compactada, com os dados, o código e o relatório. O próximo capítulo abre essa pasta peça por peça.
+
+::: {.callout-important icon=false}
+## Baixe antes de fechar
+
+A Trilha guarda o trabalho só enquanto está aberta. Se você fechar sem baixar o Projeto R, terá de refazer os cliques.
+:::
+
+E, quando a dúvida for sobre a própria Trilha, o menu **Ajuda** responde por assunto.
+
+## A primeira conversa com o R
+
+A Trilha está instalada, e a ClaRa veio junto. Feche a Trilha para liberar o Console. Agora é a sua vez de escrever.
+
+O R serve, antes de tudo, como calculadora. Se 12 tanques recebem 250 alevinos cada um, quantos alevinos comprar?
 
 ```{r}
-#| eval: false
-# 1) Atualize os utilitários que a CatalyseR e seus relatórios usam.
-#    Um xfun antigo já carregado é a causa nº 1 de falha de instalação.
-install.packages(c("remotes", "xfun", "knitr", "markdown"))
-
-# 2) Instale a CatalyseR do GitHub. As demais dependências
-#    (shiny, bslib, DT, ggplot2, readxl) vêm junto, automaticamente.
-remotes::install_github("astuciasnor/catalyser")
+#| label: calculadora
+12 * 250
 ```
 
-Se o R perguntar se quer atualizar outros pacotes durante a instalação, prefira atualizar (responda *All*, opção 1). E, se ele reclamar que **não consegue remover** um pacote porque está "em uso", reinicie o R outra vez e repita, sempre sem carregar pacotes antes. No Windows, é esse "pacote em uso", com o arquivo travado, que causa a maioria dos sustos; a sessão limpa resolve.
+O `[1]` só indica que ali começa a resposta. O resultado vem depois dele.
 
-Vale lembrar de duas peças que você já montou e das quais a CatalyseR depende: o **Rtools** (caso alguma dependência precise ser compilada; veja a seção de teste, mais atrás) e o **Quarto** (que a IDE usa para gerar os relatórios). Com a bancada deste capítulo pronta, ela tem tudo de que precisa.
-
-Instalada, a interface abre no seu navegador com dois comandos:
+Para usar a ClaRa, é preciso chamá-la. Instalar um pacote se faz uma vez, como comprar um livro. Usar é tirá-lo da estante, e isso se faz a cada vez que o R é aberto:
 
 ```{r}
-#| eval: false
-library(catalyser)
-run_app()   # abre a CatalyseR no navegador
+#| label: chamar-clara
+library(clara)
 ```
 
-### Um tour pela tela
+O R não respondeu nada, e isso é bom sinal. Peça agora os dados dos bagres e veja as primeiras linhas:
 
-A @fig-catalyser mostra a CatalyseR aberta. Vale reconhecer as quatro regiões, porque elas se repetem em todos os capítulos do livro.
+```{r}
+#| label: bagres
+bagres <- carregar_dados("bagre_racao_isoproteica")
 
-![A interface da CatalyseR. No alto, a logo e o **menu de análises**, o catálogo do curso (preparar e descrever dados, regressão, testes paramétricos e não paramétricos, multivariada e mais). À esquerda, o **carregamento de dados**: um arquivo local (CSV/Excel) ou um conjunto do próprio `EAPADados`. No centro, os **dados e resultados**. À direita, o **status** e o botão **Exportar Projeto Consolidado**, que empacota a análise num Projeto R (.zip) com os scripts e um relatório Quarto: é a ponte "do mouse ao código".](../../images/catalyser_interface.png){#fig-catalyser width=100%}
+head(bagres)
+```
 
-No **alto** fica o menu de análises: é o catálogo do livro, e cada item corresponde a um capítulo. À **esquerda**, você carrega os dados, de um arquivo seu ou direto do `EAPADados`. No **centro**, vê os dados e, conforme avança, os resultados (tabelas e gráficos). E à **direita**, além do status do conjunto, está o botão que dá sentido a tudo: **Exportar Projeto Consolidado**. Ele gera um `.zip` organizado, com os dados, os `scripts/` R numerados e um `relatorio.qmd`, exatamente no formato de projeto que veremos no próximo capítulo. Você clicou, analisou e saiu com o código na mão. É esse o caminho que o livro inteiro percorre.
+A seta `<-` guarda. O que está à direita dela passa a atender pelo nome que está à esquerda. Procure `bagres` na área *Environment* do RStudio: ele está lá, à espera. Com o nome, você pede o que quiser. Qual é o peso médio das 19 gaiolas, em gramas?
 
-## Resumo do capítulo {.unnumbered}
+```{r}
+#| label: media
+mean(bagres$peso_g)
+```
 
-> Monte a bancada **uma vez**: R (motor), RStudio (painel), Rtools (oficina, no
-> Windows) e Quarto (gráfica), nessa ordem, com o Rtools casando a versão do R.
-> **Teste** o Rtools com `pkgbuild::has_build_tools()`. Instale os pacotes
-> **gerais** (`tidyverse`, `ggpubr` e os de leitura) e o pacote de dados do livro
-> (`EAPADados`). Por fim, instale a **CatalyseR** numa **sessão limpa** e com os
-> utilitários (`xfun`, `knitr`, `markdown`) atualizados antes, para a instalação
-> não falhar, e abra-a com `run_app()`. Deixe os pacotes **específicos de cada
-> capítulo** para a hora em que forem usados.
+O cifrão tira uma coluna da tabela. Leia `bagres$peso_g` como "o peso, nos bagres".
+
+### Um erro, de propósito
+
+Agora esqueça um "s":
+
+```{r}
+#| label: erro
+#| error: true
+mean(bagre$peso_g)
+```
+
+Repare no que o R disse: não achou nenhum objeto com o nome `bagre`. Ele tem razão. O que existe se chama `bagres`. Boa parte dos erros de quem começa é desse tipo: uma letra a menos, uma maiúscula fora do lugar, um parêntese aberto. O computador não quebrou, e os dados continuam lá. Corrija e rode de novo.
+
+Para saber o que a ClaRa oferece, pergunte a ela:
+
+```{r}
+#| label: ajuda
+#| eval: false
+ajuda()                      # a lista das funções
+?bagre_racao_isoproteica     # de onde vieram estes dados
+```
+
+O sinal `#` abre um comentário. O R ignora o que vem depois dele. Quem lê, agradece.
+
+## E os outros pacotes?
+
+Você vai encontrar na internet listas de "pacotes essenciais", às vezes com dezenas de nomes. Não precisa delas agora. O instalador já trouxe os que o livro mais usa, como o `ggplot2`, das figuras, e o `dplyr`, que arruma tabelas.
+
+Poucos capítulos pedem algo a mais. O de mapas é um deles. Nesses casos, o próprio capítulo avisa, e a instalação se faz assim, com o nome entre aspas:
+
+```{r}
+#| label: outro-pacote
+#| eval: false
+install.packages("sf")
+```
+
+::: {.callout-tip icon=false}
+## Resumo do capítulo
+
+- Você instala o **R** e depois o **RStudio**. O Quarto já vem com ele.
+- **Uma linha** instala a Trilha e a ClaRa. A mesma linha atualiza as duas.
+- `trilha::run_app()` abre a Trilha no navegador. Tudo roda no seu computador.
+- Nas telas de análise, as escolhas ficam à esquerda, o resultado no centro e os nomes à direita.
+- Baixe o **Projeto R** antes de fechar. A Trilha não guarda o trabalho para a próxima vez.
+- Mensagem de erro é pista. Leia, corrija, rode de novo.
+:::
 
 ## Para praticar {.unnumbered}
 
-1. Rode `pkgbuild::has_build_tools(debug = TRUE)` e confirme que o resultado é `TRUE`.
-2. Carregue o `tidyverse` com `library(tidyverse)` e veja a lista de pacotes que ele traz junto.
-3. Instale o `EAPADados`, rode `library(EAPADados)` e liste os dados disponíveis com `data(package = "EAPADados")`.
-4. Numa sessão limpa do R, instale a `catalyser` (atualizando antes `xfun`, `knitr` e `markdown`), depois rode `library(catalyser); run_app()` e confira se a interface abre no navegador.
+1. Abra a Trilha, carregue `bagre_racao_isoproteica` e refaça a análise da @fig-trilha-anova. O seu valor de *F* é o mesmo da foto?
+2. Na mesma tela, abra a aba **Script**. Copie a chamada da ClaRa para um arquivo novo do RStudio e troque `base` por `bagres`. Carregue a ClaRa e os dados, como neste capítulo, e rode com **Ctrl+Enter**.
+3. Provoque um erro: escreva `Mean(bagres$peso_g)`, com maiúscula. O que o R respondeu? O que isso ensina sobre maiúsculas e minúsculas no R?

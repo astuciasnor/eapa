@@ -55,3 +55,10 @@ figure > figcaption {
 .csl-entry {
   text-align: justify;
 }
+
+/* Linha de código longa que o leitor precisa ver inteira (ex.: o instalador) */
+.quebrar-linha pre code,
+.quebrar-linha pre code > span {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
