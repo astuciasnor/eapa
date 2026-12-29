@@ -35,7 +35,7 @@ posição do capítulo no livro. As pastas não mudam de número; a ordem de lei
 | 21 | `capitulo16` | Relatórios | Um só QMD, que vira Word; sai a estrutura de dois documentos | |
 | Fechamento | `index.qmd`, `summary.qmd` | Prefácio e considerações finais | E o livro inteiro: HTML, PDF e conferência geral | |
 
-O capítulo novo só entra no `_quarto.yml` quando ficar pronto. Os capítulos 11 e 12 têm muito assunto: se não couber em uma,
+O capítulo novo só entra no `_quarto.yml` quando ficar pronto. Os capítulos 11 e 12 têm muito assunto: se não couber em uma sessão,
 divide-se em duas, sem apertar o texto.
 
 ## Os dados
